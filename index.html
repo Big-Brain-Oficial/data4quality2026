@@ -597,118 +597,6 @@
       line-height: 1.45;
     }
 
-    .calendar {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: .4rem;
-      margin: .9rem 0;
-    }
-
-    .dow {
-      color: var(--color-muted);
-      font-size: .81rem;
-      font-weight: 650;
-      text-align: center;
-      padding: .2rem 0;
-    }
-
-    .calendar button {
-      display: grid;
-      align-content: space-between;
-      gap: .3rem;
-      min-height: 61px;
-      padding: .38rem .35rem;
-      border: 1px solid var(--color-control-line);
-      border-radius: var(--radius-control);
-      background: var(--color-base);
-      color: var(--color-ink);
-      text-align: left;
-      font-size: .84rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .calendar button[data-count="some"] {
-      background: var(--color-tint);
-      border-color: var(--color-control-line);
-      color: var(--color-brand);
-    }
-
-    .calendar button[aria-pressed="true"] {
-      border-color: var(--color-brand);
-      background: var(--color-brand);
-      color: var(--color-on-brand);
-    }
-
-    .calendar button:hover {
-      border-color: var(--color-brand);
-    }
-
-    .calendar button:not([aria-pressed="true"]):hover { background: var(--color-hover); }
-
-    .calendar-amount {
-      justify-self: end;
-      color: inherit;
-      font-size: 1.09rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .calendar button[data-count="zero"]:not([aria-pressed="true"]) .calendar-amount {
-      color: var(--color-muted);
-      font-weight: 500;
-    }
-
-    .calendar-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .5rem;
-    }
-
-    .incident-list {
-      display: grid;
-      gap: .62rem;
-      max-height: 420px;
-      overflow: auto;
-      margin-top: .7rem;
-      padding: 0 .18rem .1rem 0;
-    }
-
-    .incident-row {
-      display: grid;
-      gap: .28rem;
-      border: 1px solid var(--color-line);
-      border-radius: 11px;
-      padding: .65rem .7rem;
-      color: var(--color-ink);
-      text-decoration: none;
-      font-size: .88rem;
-    }
-
-    .incident-row:hover {
-      border-color: var(--color-control-line);
-      background: var(--color-hover);
-    }
-
-    .incident-date {
-      color: var(--color-muted);
-      font-size: .81rem;
-    }
-
-    .incident-title {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .12rem .5rem;
-    }
-
-    .incident-title b:last-child {
-      color: var(--color-brand);
-      white-space: nowrap;
-    }
-
     .track {
       display: block;
       height: 8px;
@@ -1351,14 +1239,6 @@
         padding: .75rem .69rem;
       }
 
-      .calendar {
-        gap: .26rem;
-      }
-
-      .calendar button {
-        min-height: 52px;
-      }
-
       .globe-head {
         padding: .92rem .88rem 0;
       }
@@ -1621,134 +1501,51 @@
         </div>
       </div>
       <div class="story-block">
-        <p class="kicker">De la situación a la evidencia</p>
-        <h2 id="story-evidence" tabindex="-1">El reloj sigue. ¿Y la solución?</h2>
-        <p class="evidence-scope" id="story-scope"></p>
-        <div class="clock-actions"><button class="button play-clock" type="button" id="play-clock"
-            aria-pressed="false">Reproducir el tiempo</button>
-          <div class="segment" aria-label="Saltar a un momento"><button type="button" data-minute="5"
-              aria-pressed="false">5 min</button><button type="button" data-minute="60" aria-pressed="false">1
-              hora</button><button type="button" data-minute="120" aria-pressed="false">2 horas</button></div>
+        <p class="kicker">Argentina · Noviembre de 2026</p>
+        <h2 id="story-evidence" tabindex="-1">¿Cuánto tarda en cerrarse un aviso de falla?</h2>
+        <p id="story-scope"></p>
+        <p>Juntamos los avisos sobre pagos con Point (la terminal que usa el comercio para cobrar con tarjeta),
+          con QR (el código que escaneás con el celular) y por internet.</p>
+        <div class="clock-card">
+          <p id="clock-prompt">Elegí cuánto tiempo dejar pasar desde la publicación de cada aviso.</p>
+          <div class="segment clock-presets" role="group" aria-labelledby="clock-prompt">
+            <button type="button" data-minute="5" aria-pressed="false">5 minutos</button>
+            <button type="button" data-minute="60" aria-pressed="true">1 hora</button>
+            <button type="button" data-minute="120" aria-pressed="false">2 horas</button>
+          </div>
+          <p id="story-readout" role="status" aria-atomic="true"></p>
+          <div id="clock-marks" aria-hidden="true"></div>
+          <p class="small" aria-hidden="true">Cada casilla representa un aviso. (…) Abierto · (✓) Cerrado</p>
         </div>
-        <label class="wait-control" for="story-minutes">Desde el aviso: <output id="story-minutes-value"
-            for="story-minutes">15 minutos</output>
-          <input id="story-minutes" type="range" min="0" max="150" step="1" value="15"
-            aria-describedby="story-clock-note">
-        </label>
-        <p class="small" id="story-clock-note">Cada barra: del aviso a su resolución informada. Todos parten de cero
-          para compararlos.</p>
-        <p id="story-readout" class="story-readout" role="status"></p>
-        <div class="interval-axis" aria-hidden="true"><span>Minutos desde el aviso</span>
-          <div><span>0</span><span>30</span><span>60</span><span>90</span><span>120</span><span>150</span></div>
-        </div>
-        <div id="story-intervals" class="intervals" aria-label="Intervalos de los incidentes argentinos"></div>
-        <div class="interval-key"><span><i class="swatch" style="--swatch:var(--data-primary)" aria-hidden="true"></i>Sin
-            resolución</span><span><i class="swatch" style="--swatch:var(--data-resolved)" aria-hidden="true"></i>Resolución
-            informada</span><span>Tocá una barra para ver el aviso.</span></div>
+        <p class="small">El reloj mide el tiempo entre la publicación de cada aviso y su cierre.
+          La fuente no registra cuánto esperó cada persona.</p>
         <details id="incident-disclosure">
-          <summary>Horarios y fuente del aviso seleccionado</summary>
-          <div id="story-incident-detail" class="note" aria-live="polite"></div>
+          <summary>Ver los avisos originales y sus horarios</summary>
+          <p class="small">Horarios de Argentina. Las duraciones están redondeadas al minuto.</p>
+          <ul id="story-incident-detail" class="clock-sources"></ul>
         </details>
-        <p class="source"><a href="https://status.mercadopago.com/history" target="_blank" rel="noopener">Mercado
-            Pago Status</a> · Intervalos publicados, no tiempo de espera de una persona.</p>
-        <details>
-          <summary>Cómo leer estos tiempos</summary>
-          <p>Los avisos no ocurrieron simultáneamente. La comparación alinea sus publicaciones en el minuto cero. Se
-            muestran minutos redondeados y se calcula con marcas temporales completas.</p>
-          <p>Son avisos de servicios e integraciones: no implican que todos los pagos fallaron. Sin aviso tampoco
-            significa sin fallas. No permiten medir personas afectadas ni disponibilidad real.</p>
-        </details>
+        <p class="source"><a href="https://status.mercadopago.com/history" target="_blank" rel="noopener">Historial público de Mercado Pago</a></p>
       </div>
 
       <div class="story-block">
         <p class="kicker">El descubrimiento</p>
         <h2 id="story-discovery" tabindex="-1">Un incidente no cuenta toda la historia.</h2>
         <p id="story-finding" class="story-takeaway"></p>
-        <p class="small">En esta muestra, los avisos de Point tardaron más en resolverse. No es un ranking de
-          confiabilidad.</p>
+        <p class="small">En esta muestra, los avisos de Point tardaron más en resolverse. No es un ranking de confiabilidad.</p>
         <details>
           <summary>Muestra, límites y descarga</summary>
           <p id="story-sample"></p>
-          <p>Point es la terminal de cobro del comercio; QR inicia el pago al escanear un código. Faltan el volumen
-            de uso, los pagos fallidos y un monitoreo completo para comparar confiabilidad.</p>
-          <p>Los avisos globales o sin país no se atribuyen automáticamente a Argentina. La API muestra avisos
-            recientes y cambia con el tiempo.</p><button class="button" type="button"
-            id="download-evidence">Descargar los 50 registros</button>
-          <p class="small">JSON normalizado, con fuente y método. No es la respuesta íntegra de la API.</p><a
-            href="#disponibilidad">Revisar fechas y alcances</a>
+          <p>Las cifras de arriba corresponden a la terminal de cobro del comercio (Point) y al código que escaneás
+            con el celular (QR). El reloj también incluye un aviso sobre pagos por internet.</p>
+          <p>El historial registra los problemas comunicados por la empresa. No indica cuántas personas
+            intentaron pagar ni cuántas operaciones fallaron.</p>
+          <button class="button" type="button" id="download-evidence">Descargar los datos y el método (JSON)</button>
         </details>
       </div>
 
-      <div class="story-data" id="disponibilidad" tabindex="-1">
-        <header class="story-heading">
-          <span class="kicker">Mercado Pago Status · 4 al 24 de noviembre de 2026</span>
-          <h2>¿Cuándo se publicaron los avisos?</h2>
-          <p>Elegí un alcance y un servicio para localizar los reportes en el calendario. Un día sin avisos en esta
-            muestra no demuestra que el servicio funcionó sin fallas.</p>
-        </header>
-        <div class="metric-grid three" aria-label="Resumen del alcance seleccionado">
-          <div class="metric"><span class="metric-name">Incidentes publicados</span><strong
-              id="availability-count"></strong><span id="availability-scope-label"></span></div>
-          <div class="metric"><span class="metric-name">Suma de intervalos publicados</span><strong
-              id="availability-duration"></strong><span>Puede contar tiempos superpuestos; no es tiempo total de
-              caída</span></div>
-          <div class="metric"><span class="metric-name">Días con reportes</span><strong
-              id="availability-days"></strong><span>En la ventana de 21 días</span></div>
-        </div>
-        <div class="panel-grid balanced">
-          <article class="panel">
-            <header class="panel-header">
-              <h3>Incidentes por día</h3>
-              <p>Noviembre de 2026 · Tocá una fecha para ver sus reportes.</p>
-            </header>
-            <div class="controls" style="margin-top: .8rem">
-              <label>Alcance
-                <select id="availability-scope">
-                  <option value="ar">Argentina (MLA)</option>
-                  <option value="all">Todos los sitios</option>
-                  <option value="unspecified">Sin país indicado</option>
-                  <option value="other">Otros países</option>
-                  <option value="sample">Muestra completa</option>
-                </select>
-              </label>
-              <label>Servicio<select id="availability-service">
-                  <option value="">Todos los servicios</option>
-                </select></label>
-            </div>
-            <label class="calendar-date-control">Fecha
-              <select id="availability-date">
-                <option value="">Todo el período</option>
-              </select>
-            </label>
-            <div class="calendar" id="calendar" aria-label="Calendario de incidentes"></div>
-            <div class="calendar-footer">
-              <p class="source">Fuente · <a href="https://status.mercadopago.com/history" target="_blank"
-                  rel="noopener">Mercado Pago Status</a></p>
-              <button class="button" id="availability-reset-day" type="button" hidden>Ver todo el período</button>
-            </div>
-          </article>
-          <article class="panel">
-            <header class="panel-header">
-              <h3>Registro de incidentes</h3>
-              <p id="incident-list-label" aria-live="polite"></p>
-            </header>
-            <div class="incident-list" id="incident-list"></div>
-          </article>
-        </div>
-        <aside class="note">
-          <strong>Cómo interpretar los tiempos</strong>
-          <p>El reloj empieza con el aviso público y termina con la resolución informada, en hora argentina. Las
-            ventanas pueden superponerse. Calcular la disponibilidad real requeriría medir el tiempo operativo de cada
-            servicio.</p>
-        </aside>
-      </div>
-
       <div class="story-data" id="criticidad" tabindex="-1">
-        <header class="story-heading">
-          <span class="kicker">Mercado Pago Status · 4 al 24 de noviembre de 2026</span>
-          <h2>¿Cuánto pasó hasta la resolución?</h2>
-          <p>Compará cuántas veces se reportaron fallas en cada servicio y cuánto tardaron en darse por resueltas.</p>
-        </header>
+        <details class="story-block">
+          <summary>Ver el detalle por forma de pago</summary>
         <div class="panel-grid">
           <article class="panel">
             <header class="panel-header">
@@ -1780,6 +1577,7 @@
           <p>Las categorías mayor y menor corresponden a la clasificación de Mercado Pago. Sus reportes describen qué
             servicio falló y dejan sin cuantificar el alcance en personas o transacciones afectadas.</p>
         </aside>
+        </details>
       </div>
 
       <div class="story-data" id="uso-digital" tabindex="-1">
@@ -2235,13 +2033,6 @@
       minutes: (Date.parse(record.resolved) - Date.parse(record.reported)) / 60000
     })).sort((a, b) => b.reported.localeCompare(a.reported));
     const argentina = incidents.filter(({ scope }) => scope === "ar");
-    const scopes = {
-      ar: "Argentina (MLA)",
-      all: "Todos los sitios",
-      unspecified: "Sin país indicado",
-      other: "Otros países",
-      sample: "Muestra completa"
-    };
     const trend = [
       [2019, 5.8, 2.9], [2020, 6.3, 2.7], [2021, 8.8, 2.7], [2022, 11.8, 2.8],
       [2023, 16.7, 2.7], [2024, 25.2, 2.9], [2025, 28.6, 1.9], [2026, 32.8, 1.3]
@@ -2557,13 +2348,6 @@
 
     drawTrend(byId("overview-trend"));
 
-    const availabilityScope = byId("availability-scope");
-    const availabilityService = byId("availability-service");
-    const availabilityDate = byId("availability-date");
-    const dayButtons = new Map();
-    let selectedDay = null;
-    addOptions(availabilityService, Object.entries(services).map(([key, service]) => [key, service.label]));
-
     function fillTrack(value, color) {
       const track = node("span", "track");
       track.setAttribute("aria-hidden", "true");
@@ -2573,75 +2357,6 @@
       track.append(fill);
       return track;
     }
-
-    function incidentLink(record, largest) {
-      const item = externalLink(`https://status.mercadopago.com/incidents/${record.id}`, "", "incident-row");
-      const time = node("span", "incident-date", `${record.day} nov. · ${record.reported.slice(11, 16)} · ${record.market ?? scopes[record.scope]}`);
-      const headline = node("span", "incident-title");
-      headline.append(node("b", "", services[record.service].label), node("b", "", duration(record.minutes)));
-      item.append(time, headline, node("span", "", record.title), fillTrack(record.minutes / largest * 100, services[record.service].color));
-      return item;
-    }
-
-    function renderAvailability() {
-      const scope = availabilityScope.value;
-      const service = availabilityService.value;
-      const items = scopedRecords(scope).filter((record) => !service || service === record.service);
-      const countsByDay = new Map();
-      items.forEach(({ day }) => countsByDay.set(day, (countsByDay.get(day) ?? 0) + 1));
-      byId("availability-count").textContent = integer.format(items.length);
-      byId("availability-scope-label").textContent = service ? `${scopes[scope]} · ${services[service].label}` : scopes[scope];
-      byId("availability-duration").textContent = duration(items.reduce((total, record) => total + record.minutes, 0));
-      byId("availability-days").textContent = `${countsByDay.size} / 21`;
-      for (const [day, dayButton] of dayButtons) {
-        const amount = countsByDay.get(day) ?? 0;
-        dayButton.lastElementChild.textContent = amount;
-        dayButton.dataset.count = amount ? "some" : "zero";
-        dayButton.setAttribute("aria-label", `${day} de noviembre. ${countLabel(amount, "incidente", "incidentes")}.`);
-        press(dayButton, day === selectedDay);
-      }
-      const list = selectedDay === null ? items : items.filter(({ day }) => day === selectedDay);
-      const largest = Math.max(1, ...items.map((record) => record.minutes));
-      const label = selectedDay === null ? "Todo el período" : `${selectedDay} de noviembre`;
-      availabilityDate.value = selectedDay === null ? "" : String(selectedDay);
-      byId("incident-list-label").textContent = `${label} · ${countLabel(list.length, "aviso", "avisos")}`;
-      const rows = list.length ? list.map((record) => incidentLink(record, largest)) : [node("p", "small", "No hay avisos para esta selección.")];
-      const listArea = byId("incident-list");
-      listArea.replaceChildren(...rows);
-      listArea.scrollTop = 0;
-      byId("availability-reset-day").hidden = selectedDay === null;
-    }
-
-    const calendar = byId("calendar");
-    for (const dayName of ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]) {
-      calendar.append(node("span", "dow", dayName));
-    }
-    calendar.append(node("span"), node("span"));
-    for (let day = 4; day <= 24; day++) {
-      const target = button("");
-      target.append(node("span", "", day), node("span", "calendar-amount"));
-      target.addEventListener("click", () => {
-        selectedDay = selectedDay === day ? null : day;
-        renderAvailability();
-      });
-      calendar.append(target);
-      availabilityDate.add(new Option(`${day} de noviembre`, day));
-      dayButtons.set(day, target);
-    }
-    availabilityDate.addEventListener("change", () => {
-      selectedDay = availabilityDate.value ? Number(availabilityDate.value) : null;
-      renderAvailability();
-    });
-    for (const select of [availabilityScope, availabilityService]) {
-      select.addEventListener("change", renderAvailability);
-    }
-    byId("availability-reset-day").addEventListener("click", () => {
-      const previousDay = selectedDay;
-      selectedDay = null;
-      renderAvailability();
-      dayButtons.get(previousDay)?.focus();
-    });
-    renderAvailability();
 
     function labeledBar(label, value, visualization) {
       const item = button("bar-row");
