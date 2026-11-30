@@ -195,7 +195,7 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 
 .story-data { display: grid; gap: 1.1rem; }
 .story-heading { display: grid; gap: .5rem; }
-.story-heading p { max-width: 68ch; line-height: 1.55; color: var(--color-muted); }
+.story-heading p { line-height: 1.55; color: var(--color-muted); }
 .story-data, #overview-title, #world-title { scroll-margin-block-start: 1rem; }
 
 #vista-general .hero {
@@ -227,7 +227,9 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 
 .story-block { display: grid; gap: .85rem; }
 .story-block h2, .story-heading h2 { font-size: var(--font-5); max-width: 34ch; line-height: 1.15; letter-spacing: -.03em; }
-.story-block > p, .story-block details p { max-width: 68ch; line-height: 1.55; }
+.story-block > p, .story-block details p { line-height: 1.55; }
+/* Los textos de la historia ocupan todo el ancho y van justificados. */
+.story-block p, .story-heading p, .uk-method { text-align: justify; hyphens: auto; }
 .evidence-scope { padding-bottom: 1rem; border-bottom: 1px solid var(--color-line); color: var(--color-muted); }
 .reading-guide { border-left: 3px solid var(--data-teal); padding-left: 1rem; line-height: 1.6; }
 .wait-control { display: block; font-weight: 650; line-height: 1.6; }
@@ -319,6 +321,26 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
   .interval-axis { grid-template-columns: 1fr; }
   .interval-axis > span { display: none; }
   .interval-plot { height: 18px; }
+}
+
+/* Totales y barras por entidad. */
+.uk-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4); margin-block: var(--space-8); color: var(--color-brand); font-variant-numeric: tabular-nums; }
+.uk-total strong { font-size: clamp(var(--font-4), 3.6vw, var(--font-6)); letter-spacing: -.03em; line-height: 1.15; }
+.uk-link { display: grid; justify-items: center; color: var(--color-muted); font-size: var(--font-1); font-weight: var(--weight-semibold); line-height: 1.2; }
+.uk-arrow { font-size: var(--font-5); line-height: 1; }
+.uk-coverage { margin-block-start: var(--space-3); }
+.uk-bars { padding: 0; list-style: none; }
+.uk-row { display: grid; gap: var(--space-1); padding-block: var(--space-2); font-size: .9rem; }
+.uk-row .track { height: 12px; }
+.uk-method { margin: 0; padding-inline-start: 1.4rem; line-height: 1.55; }
+.uk-method li { margin-block: var(--space-2); }
+
+/* En pantallas angostas la cadena baja en columna y las flechas apuntan hacia abajo. */
+@media (max-width: 760px) {
+  .uk-total { flex-direction: column; gap: var(--space-2); }
+  .uk-total strong { font-size: var(--font-5); }
+  .uk-link { grid-auto-flow: column; align-items: center; gap: var(--space-2); }
+  .uk-arrow { transform: rotate(90deg); }
 }
 
 /* A quiet, readable case card beneath the rotating globe. */

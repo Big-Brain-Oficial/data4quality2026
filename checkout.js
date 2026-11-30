@@ -13,6 +13,8 @@
   const clock = byId("phone-clock");
   // Horario del relato: la llamada fue a las 13 y a las 17 seguía sin solución.
   const failureTimes = ["13:00", "14:30", "17:00"];
+  // La vibración dura medio segundo; el resto es la pausa antes de mostrar el caso.
+  const revealDelay = 1300;
   let attempts = 0;
   let timers = [];
 
@@ -64,9 +66,14 @@
     attempts++;
     clock.textContent = failureTimes[Math.min(attempts, failureTimes.length) - 1];
     failedNote.textContent = attempts === 1 ? "El banco tiene problemas técnicos." : `Intento ${attempts}: el banco sigue con problemas.`;
-    show("failed", `No salió el pago. ${failedNote.textContent} Tu dinero no se movió.`);
-    if (!reducedMotion.matches && navigator.userActivation?.hasBeenActive) navigator.vibrate?.([90, 60, 140]);
-    revealCase();
+    show("failed", `No se pudo realizar el pago. ${failedNote.textContent}`);
+    if (reducedMotion.matches) {
+      revealCase();
+      return;
+    }
+    if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(200);
+    // Primero vibra y se lee el error; recién después el celular se corre.
+    setTimeout(revealCase, revealDelay);
   }
 
   const actions = { review, pay, retry: pay, home };
@@ -141,7 +148,7 @@
     closed = false;
     if (phone.dataset.state === "pending") home();
     syncGate();
-    const heading = byId("story-evidence");
+    const heading = byId("uk-title");
     heading.focus({ preventScroll: true });
     heading.closest(".story-block").scrollIntoView({ block: "start", behavior });
   }
