@@ -1542,6 +1542,72 @@
             target="_blank" rel="noopener">Computer Weekly</a>, a partir de las cartas de los bancos.</p>
       </section>
 
+      <section class="story-block" id="y-aca" tabindex="-1" aria-labelledby="y-aca-title">
+        <p class="kicker">Argentina · noviembre de 2026</p>
+        <h2 id="y-aca-title" tabindex="-1">¿Y acá?</h2>
+        <p id="aviso-intro"></p>
+        <div class="panel notice-panel">
+          <div class="segment" id="aviso-scope" role="group" aria-label="Alcance de los avisos"></div>
+          <ul class="notice-key" id="aviso-key" aria-label="Qué significa cada letra"></ul>
+          <div class="notice-scroll" tabindex="0" role="group" aria-label="Avisos por día. Cada casilla es un aviso.">
+            <div class="notice-grid" id="aviso-grid"></div>
+          </div>
+          <p class="small">Cada columna es un día de noviembre. Cada casilla, un aviso.</p>
+          <div class="notice-detail" id="aviso-detail" role="status" aria-atomic="true"></div>
+        </div>
+        <ul class="notice-limits small" id="aviso-limits"></ul>
+        <details>
+          <summary>Ver todos los avisos</summary>
+          <p class="small">Horarios de Argentina. Las duraciones están redondeadas al minuto.</p>
+          <ol class="notice-list" id="aviso-list"></ol>
+        </details>
+        <p class="source"><a href="https://status.mercadopago.com/history" target="_blank" rel="noopener">Historial
+            público de Mercado Pago</a></p>
+      </section>
+
+      <section class="story-block" id="escala" tabindex="-1" aria-labelledby="story-context">
+        <p class="kicker">Para dimensionarlo</p>
+        <h2 id="story-context" tabindex="-1">Pagamos digitalmente <span class="highlight-number" id="trend-times"></span> lo
+          que pagábamos en 2019.</h2>
+        <p class="small">Operaciones mensuales por adulto · Elegí un año para comparar.</p>
+        <div class="panel"><div class="chart" id="overview-trend"></div></div>
+        <p class="source">Argentina · Primer semestre de cada año · <a
+            href="https://www.bcra.gob.ar/publicaciones/informe-de-inclusion-financiera-primer-semestre-2026/"
+            target="_blank" rel="noopener">BCRA, Inclusión Financiera</a>.</p>
+        <details>
+          <summary>Qué compara el gráfico</summary>
+          <p>Promedios mensuales por adulto: 5,8 pagos electrónicos en 2019 y 32,8 en 2026 (32,8 / 5,8 ≈ 5,7). El
+            eje horizontal muestra años; el vertical, operaciones desde cero. La leyenda permite aislar cada serie.
+          </p>
+          <p>Las extracciones bajan de 2,9 a 1,3. Esto no mide compras en efectivo ni su abandono. Los promedios
+            describen a la población, no a cada persona.</p>
+          <p>El BCRA mide todo el sistema argentino; los avisos son de Mercado Pago. Multiplicar operaciones por
+            minuto por la duración de un aviso no permite estimar pagos afectados.</p>
+        </details>
+        <article class="panel">
+          <header class="panel-header">
+            <h3 id="qr-title"></h3>
+            <p>Septiembre de 2026 · QR interoperable en Argentina</p>
+          </header>
+          <div class="impact-value" aria-live="polite">
+            <strong id="qr-value"></strong>
+            <span id="qr-unit">pagos por minuto en promedio</span>
+          </div>
+          <div class="segment" id="qr-period" aria-label="Unidad de tiempo">
+            <button type="button" data-period="month" aria-pressed="false">Mes</button>
+            <button type="button" data-period="day" aria-pressed="false">Día</button>
+            <button type="button" data-period="hour" aria-pressed="false">Hora</button>
+            <button type="button" data-period="minute" aria-pressed="true">Minuto</button>
+            <button type="button" data-period="second" aria-pressed="false">Segundo</button>
+          </div>
+          <p class="source" style="margin-top: .75rem">Base: 122,8 millones de pagos en septiembre, divididos por 30
+            días, 24 horas, 60 minutos y 60 segundos según la unidad. Es un promedio uniforme: no mide demanda por
+            horario ni pagos afectados por fallas. <a
+              href="https://www.bcra.gob.ar/publicaciones/informe-de-pagos-minoristas-septiembre-de-2026/"
+              target="_blank" rel="noopener">BCRA, Pagos Minoristas</a></p>
+        </article>
+      </section>
+
       <div class="story-block">
         <p class="kicker">Argentina · Noviembre de 2026</p>
         <h2 id="story-evidence" tabindex="-1">¿Cuánto tarda en cerrarse un aviso de falla?</h2>
@@ -1623,25 +1689,6 @@
       </div>
 
       <div class="story-data" id="uso-digital" tabindex="-1">
-        <div class="story-block">
-          <h2 id="story-context" tabindex="-1">Pagamos digitalmente <span class="highlight-number">5,7 veces</span> lo
-            que pagábamos en 2019.</h2>
-          <p class="small">Operaciones mensuales por adulto · Elegí un año para comparar.</p>
-          <div class="panel"><div class="chart" id="overview-trend"></div></div>
-          <p class="source">Argentina · Primer semestre de cada año · <a
-              href="https://www.bcra.gob.ar/publicaciones/informe-de-inclusion-financiera-primer-semestre-2026/"
-              target="_blank" rel="noopener">BCRA, Inclusión Financiera</a>.</p>
-          <details>
-            <summary>Qué compara el gráfico</summary>
-            <p>Promedios mensuales por adulto: 5,8 pagos electrónicos en 2019 y 32,8 en 2026 (32,8 / 5,8 ≈ 5,7). El
-              eje horizontal muestra años; el vertical, operaciones desde cero. La leyenda permite aislar cada serie.
-            </p>
-            <p>Las extracciones bajan de 2,9 a 1,3. Esto no mide compras en efectivo ni su abandono. Los promedios
-              describen a la población, no a cada persona.</p>
-            <p>El BCRA mide todo el sistema argentino; los avisos son de Mercado Pago. Multiplicar operaciones por
-              minuto por la duración de un aviso no permite estimar pagos afectados.</p>
-          </details>
-        </div>
         <div class="metric-grid" aria-label="Alcance en la población argentina">
           <div class="metric"><span class="metric-name">Personas con cuentas</span><strong>38,1
               <small>M</small></strong><span>Junio de 2026</span></div>
@@ -1714,29 +1761,7 @@
           <div class="metric"><span class="metric-name">Viajes pagados con QR</span><strong>26,9
               <small>M</small></strong><span>Colectivos y subte · sep. 2026</span></div>
         </div>
-        <div class="panel-grid balanced">
-          <article class="panel">
-            <header class="panel-header">
-              <h3>Pagos con transferencia vía QR</h3>
-              <p>Septiembre de 2026 · QR interoperable en Argentina</p>
-            </header>
-            <div class="impact-value" aria-live="polite">
-              <strong id="qr-value">≈ 2.843</strong>
-              <span id="qr-unit">pagos por minuto en promedio</span>
-            </div>
-            <div class="segment" id="qr-period" aria-label="Unidad de tiempo">
-              <button type="button" data-period="month" aria-pressed="false">Mes</button>
-              <button type="button" data-period="day" aria-pressed="false">Día</button>
-              <button type="button" data-period="hour" aria-pressed="false">Hora</button>
-              <button type="button" data-period="minute" aria-pressed="true">Minuto</button>
-              <button type="button" data-period="second" aria-pressed="false">Segundo</button>
-            </div>
-            <p class="source" style="margin-top: .75rem">Base: 122,8 millones de pagos en septiembre, divididos por 30
-              días, 24 horas, 60 minutos y 60 segundos según la unidad. Es un promedio uniforme: no mide demanda por
-              horario ni pagos afectados por fallas. <a
-                href="https://www.bcra.gob.ar/publicaciones/informe-de-pagos-minoristas-septiembre-de-2026/"
-                target="_blank" rel="noopener">BCRA, Pagos Minoristas</a></p>
-          </article>
+        <div>
           <article class="panel detail-panel">
             <header class="panel-header">
               <h3>Cómo circulan los pagos QR</h3>
@@ -2428,6 +2453,7 @@
     }
 
     drawTrend(byId("overview-trend"));
+    byId("trend-times").textContent = `${decimal.format(trend[trend.length - 1][1] / trend[0][1])} veces`;
 
     function fillTrack(value, color) {
       const track = node("span", "track");
@@ -2542,12 +2568,15 @@
       minute: [30 * 24 * 60, "pagos por minuto en promedio"],
       second: [30 * 24 * 60 * 60, "pagos por segundo en promedio"]
     };
-    setSegment("qr-period", "period", (period) => {
+    function showQrPeriod(period) {
       const [divisor, label] = qrPeriods[period];
       const value = integer.format(monthlyQr / divisor);
       byId("qr-value").textContent = period === "month" ? value : `≈ ${value}`;
       byId("qr-unit").textContent = label;
-    });
+    }
+    setSegment("qr-period", "period", showQrPeriod);
+    showQrPeriod("minute");
+    byId("qr-title").textContent = `Mientras leés esto, se hacen ≈ ${integer.format(monthlyQr / qrPeriods.minute[0])} pagos por minuto con QR`;
     const accountText = {
       "origin-cbu": "El 52,8 % de los pagos QR se inició desde cuentas bancarias (CBU).",
       "origin-cvu": "El 47,2 % de los pagos QR se inició desde cuentas de pago (CVU).",
@@ -2981,6 +3010,7 @@
   <script src="checkout.js"></script>
   <script src="story.js"></script>
   <script src="evidencia.js"></script>
+  <script src="avisos.js"></script>
   <script src="world-tour.js"></script>
 </body>
 
