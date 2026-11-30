@@ -165,10 +165,6 @@
       gap: var(--space-5);
     }
 
-    .balanced {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .controls {
       display: flex;
       align-items: end;
@@ -359,100 +355,6 @@
       font-size: .78rem;
     }
 
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: .95rem;
-    }
-
-    .metric-grid.three {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .metric {
-      display: grid;
-      align-content: start;
-      gap: .32rem;
-      min-width: 0;
-      padding: .95rem 1rem .98rem;
-      border: 1px solid var(--color-line);
-      border-radius: 16px;
-      background: var(--color-surface);
-      color: var(--color-ink);
-      text-decoration: none;
-      box-shadow: var(--shadow-panel);
-    }
-
-    a.metric {
-      transition: border-color .16s ease, box-shadow .16s ease;
-    }
-
-    a.metric:hover {
-      border-color: var(--color-control-line);
-      box-shadow: 0 8px 20px rgb(157 23 86 / .09);
-    }
-
-    .metric-name {
-      display: flex;
-      align-items: center;
-      gap: .46rem;
-      color: var(--color-muted);
-      font-size: .89rem;
-      font-weight: 700;
-    }
-
-    .metric-icon {
-      display: grid;
-      place-items: center;
-      width: 29px;
-      height: 29px;
-      flex: none;
-      border-radius: 8px;
-      background: var(--color-tint);
-      color: var(--color-brand);
-      font-size: 1.1rem;
-      line-height: 1;
-    }
-
-    .metric-icon.violet {
-      background: color-mix(in srgb, var(--data-violet) 10%, var(--color-surface));
-      color: var(--data-violet);
-    }
-
-    .metric-icon.mint {
-      background: var(--color-success-bg);
-      color: var(--color-success);
-    }
-
-    .metric-icon.sand {
-      background: var(--color-warning-bg);
-      color: var(--color-warning);
-    }
-
-    .metric strong {
-      font-size: clamp(1.55rem, 2.45vw, 2.3rem);
-      letter-spacing: -.055em;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .metric strong small {
-      font-size: .57em;
-      letter-spacing: -.02em;
-    }
-
-    .metric>span:not(.metric-name) {
-      color: var(--color-muted);
-      font-size: .88rem;
-      line-height: 1.35;
-    }
-
-    .metric>small {
-      color: var(--color-muted);
-      font-size: .78rem;
-      line-height: 1.38;
-    }
-
     .world-preview {
       position: relative;
       isolation: isolate;
@@ -621,29 +523,6 @@
       margin: .9rem 0;
     }
 
-    .bar-row {
-      display: grid;
-      gap: .42rem;
-      width: 100%;
-      min-height: var(--target-min);
-      border: 1px solid transparent;
-      border-radius: var(--radius-control);
-      background: transparent;
-      color: var(--color-ink);
-      padding: .45rem .55rem;
-      text-align: left;
-      font-size: .9rem;
-    }
-
-    .bar-row:hover {
-      background: var(--color-hover);
-    }
-
-    .bar-row[aria-pressed="true"] {
-      background: var(--color-tint);
-      border-color: var(--color-brand);
-    }
-
     .bar-label {
       display: flex;
       align-items: baseline;
@@ -655,88 +534,6 @@
       color: var(--color-brand);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
-    }
-
-    .bar-row .track {
-      height: 12px;
-    }
-
-    .detail-panel {
-      display: grid;
-      align-content: start;
-      gap: .75rem;
-    }
-
-    .detail-panel hr {
-      width: 100%;
-      border: 0;
-      border-top: 1px solid var(--color-line);
-      margin: .15rem 0;
-    }
-
-    .stat-list {
-      display: grid;
-      gap: .6rem;
-      margin: 0;
-    }
-
-    .stat-list div {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: .55rem;
-      padding-bottom: .52rem;
-      border-bottom: 1px solid var(--color-line);
-    }
-
-    .stat-list div:last-child {
-      border: 0;
-      padding-bottom: 0;
-    }
-
-    .stat-list dt {
-      color: var(--color-muted);
-      font-size: .88rem;
-      line-height: 1.4;
-    }
-
-    .stat-list dd {
-      margin: 0;
-      text-align: right;
-      color: var(--color-ink);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stack {
-      display: flex;
-      height: 13px;
-      overflow: hidden;
-      border-radius: 8px;
-      background: var(--data-track);
-    }
-
-    .stack span {
-      width: var(--amount);
-      background: var(--segment-color);
-    }
-
-    .stack > :not(:last-child) { border-inline-end: 1px solid var(--color-surface); }
-
-    .stack-key {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .4rem .7rem;
-      color: var(--color-muted);
-      font-size: .84rem;
-      line-height: 1.35;
-    }
-
-    .stack-key span {
-      display: inline-flex;
-      align-items: center;
-      gap: .32rem;
     }
 
     .impact-value {
@@ -760,65 +557,6 @@
     .impact-value span {
       font-size: .92rem;
       font-weight: 650;
-    }
-
-    .accounts-chart {
-      display: grid;
-      gap: .52rem;
-    }
-
-    .accounts-chart .stack {
-      height: var(--target-min);
-      margin-top: .25rem;
-    }
-
-    .stack button {
-      width: var(--amount);
-      border-block: 0;
-      border-inline-start: 0;
-      border-inline-end-width: 0;
-      padding: 0;
-      background: var(--segment-color);
-    }
-
-    .stack button:hover,
-    .stack button:focus-visible {
-      box-shadow: inset 0 0 0 3px var(--color-surface);
-      outline: none;
-    }
-
-    .story-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: .7rem 1.2rem;
-    }
-
-    .story-card div {
-      display: grid;
-      gap: .38rem;
-    }
-
-    .signed-bar {
-      display: grid;
-      position: relative;
-      height: 12px;
-      border-radius: 8px;
-      background: var(--data-track);
-    }
-
-    .signed-bar::after {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 var(--zero);
-      width: 1px;
-      background: var(--color-icon);
-    }
-
-    .signed-bar .fill {
-      position: absolute;
-      left: var(--left);
-      top: 0;
     }
 
     .world-layout {
@@ -1188,14 +926,7 @@
         margin-top: .45rem;
       }
 
-      .metric-grid,
-      .metric-grid.three {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: .66rem;
-      }
-
       .panel-grid,
-      .balanced,
       .world-layout {
         grid-template-columns: 1fr;
         gap: .85rem;
@@ -1216,14 +947,6 @@
         height: 230px;
         opacity: .55;
       }
-
-      .story-card {
-        grid-template-columns: 1fr;
-      }
-
-      .story-card .button {
-        justify-self: start;
-      }
     }
 
     @media (max-width: 420px) {
@@ -1233,10 +956,6 @@
 
       .panel {
         padding: .88rem;
-      }
-
-      .metric {
-        padding: .75rem .69rem;
       }
 
       .globe-head {
@@ -1409,7 +1128,7 @@
           <li>Todas tus cosas están en un camión de mudanza.</li>
           <li>Estás en la puerta de la casa nueva, con tu pareja y tus dos hijas de 1 y 7 años.</li>
         </ul>
-        <p class="scene-punch">Solo falta que salga el pago.</p>
+        <p class="scene-punch">Solo falta que se haga el pago.</p>
         <button class="button gate-button" id="start-sim" type="button">Hacer el pago<small>Abrir mi banco →</small></button>
       </div>
       <button class="skip-intro" id="skip-intro" type="button" hidden>
@@ -1435,7 +1154,11 @@
               <div class="app-screen" data-screen="home">
                 <div class="app-header">
                   <p class="app-title">Mi banco</p>
-                  <span class="app-avatar" aria-hidden="true">VOS</span>
+                  <span class="app-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" class="ui-icon">
+                      <path d="M4.500 15.500c1.200-1 1.500-2.900 1.500-6.500a6 6 0 0 1 12 0c0 3.600.300 5.500 1.500 6.500-1.100.600-2.600.800-4 .500M4.500 15.500c1.100.600 2.600.800 4 .500" />
+                      <path d="M9 9.800v.700a3 3 0 0 0 6 0v-.700c-.900-.500-1.500-1.300-1.800-2.300-.900 1.300-2.200 2.100-4.200 2.300z" />
+                      <path d="M5 21.800c.900-2.600 3.600-4.300 7-4.300s6.100 1.700 7 4.300" />
+                    </svg></span>
                 </div>
                 <div class="app-balance"><span>Dinero disponible</span><strong>£ 291.400</strong></div>
                 <button class="app-primary" type="button" data-action="review" data-focus>Pagar la casa nueva</button>
@@ -1474,9 +1197,9 @@
 
               <div class="app-screen app-center" data-screen="failed" hidden>
                 <span class="error-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></span>
-                <p class="error-title">No salió el pago</p>
+                <p class="error-title">No se pudo realizar el pago</p>
                 <p class="app-note" id="failed-attempt"></p>
-                <div class="error-balance"><span class="app-label">Tu dinero no se movió</span><strong>£ 291.400</strong></div>
+                <div class="error-balance"><span class="app-label">Saldo disponible</span><strong>£ 291.400</strong></div>
                 <button class="app-primary push" type="button" data-action="retry" data-focus>Reintentar</button>
                 <button class="app-secondary" type="button" data-action="home">Volver al inicio</button>
               </div>
@@ -1497,8 +1220,8 @@
           <blockquote class="case-quote">«Estamos prácticamente sin casa».</blockquote>
           <p class="case-context">La falla informática afectó a miles de clientes y recién terminó de resolverse el
             domingo. El banco indicó que no fue un ciberataque.</p>
-          <button class="button gate-button" id="open-story" type="button">Ver el dashboard<small>¿Qué pasa en
-              Argentina? ↓</small></button>
+          <button class="button gate-button" id="open-story" type="button">Seguir la historia<small>¿Fue un mal
+              día? ↓</small></button>
           <p class="case-source">Simulación simplificada de este caso, con montos ficticios. Fuentes: <a
               href="https://propertyindustryeye.com/barclays-it-chaos-and-service-outage-left-a-family-homeless/"
               target="_blank" rel="noopener">Property Industry Eye</a> y <a
@@ -1506,254 +1229,135 @@
               rel="noopener">The BCI</a>, febrero de 2025.</p>
         </div>
       </div>
-      <div class="story-block">
-        <p class="kicker">Argentina · Noviembre de 2026</p>
-        <h2 id="story-evidence" tabindex="-1">¿Cuánto tarda en cerrarse un aviso de falla?</h2>
-        <p id="story-scope"></p>
-        <p>Juntamos los avisos sobre pagos con Point (la terminal que usa el comercio para cobrar con tarjeta),
-          con QR (el código que escaneás con el celular) y por internet.</p>
-        <div class="clock-card">
-          <p id="clock-prompt">Elegí cuánto tiempo dejar pasar desde la publicación de cada aviso.</p>
-          <div class="segment clock-presets" role="group" aria-labelledby="clock-prompt">
-            <button type="button" data-minute="5" aria-pressed="false">5 minutos</button>
-            <button type="button" data-minute="60" aria-pressed="true">1 hora</button>
-            <button type="button" data-minute="120" aria-pressed="false">2 horas</button>
+
+      <section class="story-block" id="no-fue-un-dia" tabindex="-1" aria-labelledby="uk-title">
+        <p class="kicker">Reino Unido · enero de 2023 a febrero de 2025</p>
+        <h2 id="uk-title" tabindex="-1">No fue un mal día.</h2>
+        <p>El Treasury Committee, la comisión del Parlamento británico que controla las finanzas, pidió a nueve bancos y
+          entidades que informaran sus fallas informáticas. Esto es lo que sumaron, como mínimo.</p>
+        <p class="uk-total" id="uk-total"></p>
+        <p class="small" id="uk-caveat"></p>
+        <div class="panel">
+          <div class="controls">
+            <div class="segment" id="uk-sort" role="group" aria-label="Ordenar las entidades">
+              <button type="button" data-sort="incidents" aria-pressed="true">Por incidentes</button>
+              <button type="button" data-sort="hours" aria-pressed="false">Por horas</button>
+            </div>
+            <div class="segment" id="uk-unit" role="group" aria-label="Unidad de tiempo">
+              <button type="button" data-unit="hours" aria-pressed="true">Horas</button>
+              <button type="button" data-unit="days" aria-pressed="false">Días</button>
+            </div>
           </div>
-          <p id="story-readout" role="status" aria-atomic="true"></p>
-          <div id="clock-marks" aria-hidden="true"></div>
-          <p class="small" aria-hidden="true">Cada casilla representa un aviso. (…) Abierto · (✓) Cerrado</p>
+          <p class="small uk-coverage" id="uk-coverage" hidden></p>
+          <ol class="bars uk-bars" id="uk-bars"></ol>
+          <p class="chart-value" id="uk-reading" role="status" aria-atomic="true"></p>
         </div>
-        <p class="small">El reloj mide el tiempo entre la publicación de cada aviso y su cierre.
-          La fuente no registra cuánto esperó cada persona.</p>
-        <details id="incident-disclosure">
-          <summary>Ver los avisos originales y sus horarios</summary>
-          <p class="small">Horarios de Argentina. Las duraciones están redondeadas al minuto.</p>
-          <ul id="story-incident-detail" class="clock-sources"></ul>
-        </details>
-        <p class="source"><a href="https://status.mercadopago.com/history" target="_blank" rel="noopener">Historial público de Mercado Pago</a></p>
-      </div>
-
-      <div class="story-block">
-        <p class="kicker">El descubrimiento</p>
-        <h2 id="story-discovery" tabindex="-1">Un incidente no cuenta toda la historia.</h2>
-        <p id="story-finding" class="story-takeaway"></p>
-        <p class="small">En esta muestra, los avisos de Point tardaron más en resolverse. No es un ranking de confiabilidad.</p>
         <details>
-          <summary>Muestra, límites y descarga</summary>
-          <p id="story-sample"></p>
-          <p>Las cifras de arriba corresponden a la terminal de cobro del comercio (Point) y al código que escaneás
-            con el celular (QR). El reloj también incluye un aviso sobre pagos por internet.</p>
-          <p>El historial registra los problemas comunicados por la empresa. No indica cuántas personas
-            intentaron pagar ni cuántas operaciones fallaron.</p>
-          <button class="button" type="button" id="download-evidence">Descargar los datos y el método (JSON)</button>
+          <summary>Cada banco mide distinto</summary>
+          <p>Cada entidad define «incidente» a su manera, así que el orden no es una comparación pareja.</p>
+          <ul class="uk-method" id="uk-method"></ul>
         </details>
-      </div>
+        <p class="source">Datos del Treasury Committee publicados por <a href="https://www.cityam.com/?p=2312873"
+            target="_blank" rel="noopener">City AM</a>, <a
+            href="https://cyprus-mail.com/2025/03/10/britains-top-banks-clocked-up-33-days-worth-of-it-glitches-in-two-years"
+            target="_blank" rel="noopener">Reuters en Cyprus Mail</a>, <a
+            href="https://www.finextra.com/newsarticle/45612/uk-banks-hit-a-month-of-outages-in-the-last-two-years-barclays-to-pay-out-millions-for-it-downtime"
+            target="_blank" rel="noopener">Finextra</a> y <a
+            href="https://www.computerweekly.com/news/366620352/Big-bank-systems-down-for-over-800-hours-in-last-two-years-due-to-IT-outages"
+            target="_blank" rel="noopener">Computer Weekly</a>, a partir de las cartas de los bancos.</p>
+      </section>
 
-      <div class="story-data" id="criticidad" tabindex="-1">
-        <details class="story-block">
-          <summary>Ver el detalle por forma de pago</summary>
-        <div class="panel-grid">
-          <article class="panel">
-            <header class="panel-header">
-              <h3>Comparación por servicio</h3>
-              <p>Seleccioná una barra para ver el detalle de ese servicio.</p>
-            </header>
-            <div class="controls" style="margin-top: .8rem">
-              <label>Alcance
-                <select id="criticality-scope">
-                  <option value="ar">Argentina (MLA)</option>
-                  <option value="all">Todos los sitios</option>
-                  <option value="sample">Muestra completa</option>
-                </select>
-              </label>
-              <div class="segment" id="criticality-mode" aria-label="Métrica del gráfico">
-                <button type="button" data-mode="median" aria-pressed="true">Mediana</button>
-                <button type="button" data-mode="count" aria-pressed="false">Cantidad</button>
-              </div>
-            </div>
-            <div class="bars" id="criticality-bars"></div>
-            <p class="source"><span id="criticality-chart-description"></span> <a
-                href="https://status.mercadopago.com/api/v2/incidents.json" target="_blank" rel="noopener">Mercado
-                Pago Status</a></p>
-          </article>
-          <article class="panel detail-panel" id="criticality-detail" aria-live="polite"></article>
+      <section class="story-block" id="y-aca" tabindex="-1" aria-labelledby="y-aca-title">
+        <p class="kicker">Argentina · noviembre de 2026</p>
+        <h2 id="y-aca-title" tabindex="-1">¿Y acá?</h2>
+        <p id="aviso-intro"></p>
+        <div class="panel notice-panel">
+          <div class="segment" id="aviso-scope" role="group" aria-label="Alcance de los avisos"></div>
+          <ul class="notice-key" id="aviso-key" aria-label="Qué significa cada letra"></ul>
+          <div class="notice-scroll" tabindex="0" role="group" aria-label="Avisos por día. Cada casilla es un aviso.">
+            <div class="notice-grid" id="aviso-grid"></div>
+          </div>
+          <p class="small">Cada columna es un día de noviembre. Cada casilla, un aviso.</p>
+          <div class="notice-detail" id="aviso-detail" role="status" aria-atomic="true"></div>
         </div>
-        <aside class="note">
-          <strong>Impacto reportado por la plataforma</strong>
-          <p>Las categorías mayor y menor corresponden a la clasificación de Mercado Pago. Sus reportes describen qué
-            servicio falló y dejan sin cuantificar el alcance en personas o transacciones afectadas.</p>
-        </aside>
+        <ul class="notice-limits small" id="aviso-limits"></ul>
+        <details>
+          <summary>Ver todos los avisos</summary>
+          <p class="small">Horarios de Argentina. Las duraciones están redondeadas al minuto.</p>
+          <ol class="notice-list" id="aviso-list"></ol>
         </details>
-      </div>
+        <p class="source"><a href="https://status.mercadopago.com/history" target="_blank" rel="noopener">Historial
+            público de Mercado Pago</a></p>
+      </section>
 
-      <div class="story-data" id="uso-digital" tabindex="-1">
-        <div class="story-block">
-          <h2 id="story-context" tabindex="-1">Pagamos digitalmente <span class="highlight-number">5,7 veces</span> lo
-            que pagábamos en 2019.</h2>
-          <p class="small">Operaciones mensuales por adulto · Elegí un año para comparar.</p>
-          <div class="panel"><div class="chart" id="overview-trend"></div></div>
-          <p class="source">Argentina · Primer semestre de cada año · <a
-              href="https://www.bcra.gob.ar/publicaciones/informe-de-inclusion-financiera-primer-semestre-2026/"
-              target="_blank" rel="noopener">BCRA, Inclusión Financiera</a>.</p>
-          <details>
-            <summary>Qué compara el gráfico</summary>
-            <p>Promedios mensuales por adulto: 5,8 pagos electrónicos en 2019 y 32,8 en 2026 (32,8 / 5,8 ≈ 5,7). El
-              eje horizontal muestra años; el vertical, operaciones desde cero. La leyenda permite aislar cada serie.
-            </p>
-            <p>Las extracciones bajan de 2,9 a 1,3. Esto no mide compras en efectivo ni su abandono. Los promedios
-              describen a la población, no a cada persona.</p>
-            <p>El BCRA mide todo el sistema argentino; los avisos son de Mercado Pago. Multiplicar operaciones por
-              minuto por la duración de un aviso no permite estimar pagos afectados.</p>
-          </details>
-        </div>
-        <div class="metric-grid" aria-label="Alcance en la población argentina">
-          <div class="metric"><span class="metric-name">Personas con cuentas</span><strong>38,1
-              <small>M</small></strong><span>Junio de 2026</span></div>
-          <div class="metric"><span class="metric-name">Tenencia simultánea</span><strong>76,5
-              <small>%</small></strong><span>Titulares con cuenta bancaria y de pago</span></div>
-          <div class="metric"><span class="metric-name">Acceso digital bancario</span><strong>7 <small>de</small>
-              10</strong><span>Con usuario habilitado para canales electrónicos</span></div>
-          <div class="metric"><span class="metric-name">Nuevos usuarios</span><strong>Más de 2
-              <small>M</small></strong><span>En pagos electrónicos frente al primer semestre de 2025</span></div>
-        </div>
-        <article class="panel detail-panel">
-          <header class="panel-header">
-            <h3>Un ecosistema interconectado</h3>
-            <p>Pagos Minoristas · septiembre de 2026</p>
-          </header>
-          <dl class="stat-list">
-            <div>
-              <dt>Billeteras digitales interoperables registradas</dt>
-              <dd>93</dd>
-            </div>
-            <div>
-              <dt>Aceptadores de pagos con transferencia</dt>
-              <dd>67</dd>
-            </div>
-            <div>
-              <dt>Transferencias inmediatas de envío en pesos con CVU de origen o destino</dt>
-              <dd>75 %</dd>
-            </div>
-            <div>
-              <dt>Pagos con transferencia interoperables en pesos iniciados con QR</dt>
-              <dd>99,1 %</dd>
-            </div>
-          </dl>
-          <p class="source"><a
-              href="https://www.bcra.gob.ar/publicaciones/informe-de-pagos-minoristas-septiembre-de-2026/"
-              target="_blank" rel="noopener">Consultar el informe del BCRA</a></p>
-        </article>
+      <section class="story-block" id="escala" tabindex="-1" aria-labelledby="story-context">
+        <p class="kicker">Para dimensionarlo</p>
+        <h2 id="story-context" tabindex="-1">Pagamos digitalmente <span class="highlight-number" id="trend-times"></span> lo
+          que pagábamos en 2019.</h2>
+        <p class="small">Operaciones mensuales por adulto · Elegí un año para comparar.</p>
+        <div class="panel"><div class="chart" id="overview-trend"></div></div>
+        <p class="source">Argentina · Primer semestre de cada año · <a
+            href="https://www.bcra.gob.ar/publicaciones/informe-de-inclusion-financiera-primer-semestre-2026/"
+            target="_blank" rel="noopener">BCRA, Inclusión Financiera</a>.</p>
+        <details>
+          <summary>Qué compara el gráfico</summary>
+          <p>Promedios mensuales por adulto: 5,8 pagos electrónicos en 2019 y 32,8 en 2026 (32,8 / 5,8 ≈ 5,7). El
+            eje horizontal muestra años; el vertical, operaciones desde cero. La leyenda permite aislar cada serie.
+          </p>
+          <p>Las extracciones bajan de 2,9 a 1,3. Esto no mide compras en efectivo ni su abandono. Los promedios
+            describen a la población, no a cada persona.</p>
+          <p>El BCRA mide todo el sistema argentino; los avisos son de Mercado Pago. Multiplicar operaciones por
+            minuto por la duración de un aviso no permite estimar pagos afectados.</p>
+        </details>
         <article class="panel">
           <header class="panel-header">
-            <h3>Operaciones por medio de pago</h3>
-            <p>Argentina · Comparación de volúmenes y crecimiento interanual</p>
+            <h3 id="qr-title"></h3>
+            <p>Septiembre de 2026 · QR interoperable en Argentina</p>
           </header>
-          <div class="controls" style="margin-top: .75rem">
-            <div class="segment" id="volume-mode" aria-label="Métrica del gráfico">
-              <button type="button" data-mode="amount" aria-pressed="true">Cantidad mensual</button>
-              <button type="button" data-mode="growth" aria-pressed="false">Variación interanual</button>
-            </div>
+          <div class="impact-value" aria-live="polite">
+            <strong id="qr-value"></strong>
+            <span id="qr-unit">pagos por minuto en promedio</span>
           </div>
-          <div class="bars" id="volume-bars"></div>
-          <p class="chart-value" id="volume-detail" aria-live="polite"></p>
-          <p class="source">Los datos de débito, crédito, prepaga y cajeros corresponden a agosto. Los demás
-            corresponden a septiembre de 2026. <a
+          <div class="segment" id="qr-period" aria-label="Unidad de tiempo">
+            <button type="button" data-period="month" aria-pressed="false">Mes</button>
+            <button type="button" data-period="day" aria-pressed="false">Día</button>
+            <button type="button" data-period="hour" aria-pressed="false">Hora</button>
+            <button type="button" data-period="minute" aria-pressed="true">Minuto</button>
+            <button type="button" data-period="second" aria-pressed="false">Segundo</button>
+          </div>
+          <p class="source" style="margin-top: .75rem">Base: 122,8 millones de pagos en septiembre, divididos por 30
+            días, 24 horas, 60 minutos y 60 segundos según la unidad. Es un promedio uniforme: no mide demanda por
+            horario ni pagos afectados por fallas. <a
               href="https://www.bcra.gob.ar/publicaciones/informe-de-pagos-minoristas-septiembre-de-2026/"
               target="_blank" rel="noopener">BCRA, Pagos Minoristas</a></p>
         </article>
-      </div>
+      </section>
 
-      <div class="story-data" id="impacto" tabindex="-1">
-        <header class="story-heading">
-          <span class="kicker">Argentina · BCRA</span>
-          <h2>¿Qué está en juego cuando falla un pago?</h2>
-          <p>Estos datos dimensionan el uso del sistema argentino. No cuantifican el impacto de los incidentes de
-            Mercado Pago.</p>
-        </header>
-        <div class="metric-grid three" aria-label="Dinero en cuentas de pago y viajes con QR">
-          <div class="metric"><span class="metric-name">Cuentas de pago con saldo</span><strong>16,1
-              <small>M</small></strong><span>De 70,1 millones de cuentas · ago. 2026</span></div>
-          <div class="metric"><span class="metric-name">Saldo en cuentas de pago</span><strong>$900.000
-              <small>M</small></strong><span>Pesos argentinos · ago. 2026</span></div>
-          <div class="metric"><span class="metric-name">Viajes pagados con QR</span><strong>26,9
-              <small>M</small></strong><span>Colectivos y subte · sep. 2026</span></div>
-        </div>
-        <div class="panel-grid balanced">
-          <article class="panel">
-            <header class="panel-header">
-              <h3>Pagos con transferencia vía QR</h3>
-              <p>Septiembre de 2026 · QR interoperable en Argentina</p>
-            </header>
-            <div class="impact-value" aria-live="polite">
-              <strong id="qr-value">≈ 2.843</strong>
-              <span id="qr-unit">pagos por minuto en promedio</span>
-            </div>
-            <div class="segment" id="qr-period" aria-label="Unidad de tiempo">
-              <button type="button" data-period="month" aria-pressed="false">Mes</button>
-              <button type="button" data-period="day" aria-pressed="false">Día</button>
-              <button type="button" data-period="hour" aria-pressed="false">Hora</button>
-              <button type="button" data-period="minute" aria-pressed="true">Minuto</button>
-              <button type="button" data-period="second" aria-pressed="false">Segundo</button>
-            </div>
-            <p class="source" style="margin-top: .75rem">Base: 122,8 millones de pagos en septiembre, divididos por 30
-              días, 24 horas, 60 minutos y 60 segundos según la unidad. Es un promedio uniforme: no mide demanda por
-              horario ni pagos afectados por fallas. <a
-                href="https://www.bcra.gob.ar/publicaciones/informe-de-pagos-minoristas-septiembre-de-2026/"
-                target="_blank" rel="noopener">BCRA, Pagos Minoristas</a></p>
-          </article>
-          <article class="panel detail-panel">
-            <header class="panel-header">
-              <h3>Cómo circulan los pagos QR</h3>
-              <p>De los 122,8 millones de pagos QR interoperables de septiembre de 2026, ¿desde qué cuenta se pagó y
-                en cuál se cobró?</p>
-            </header>
-            <div class="accounts-chart">
-              <strong>Desde dónde se paga</strong>
-              <div class="stack" aria-label="Cuenta de origen">
-                <button type="button" style="--amount:52.8%;--segment-color:var(--data-primary)" data-account="origin-cbu"
-                  aria-label="52,8 % de pagos desde cuentas bancarias"></button>
-                <button type="button" style="--amount:47.2%;--segment-color:var(--data-teal)" data-account="origin-cvu"
-                  aria-label="47,2 % de pagos desde cuentas de pago"></button>
-              </div>
-              <div class="stack-key"><span><i class="swatch" style="--swatch:var(--data-primary)"></i>CBU 52,8 %</span><span><i
-                    class="swatch" style="--swatch:var(--data-teal)"></i>CVU 47,2 %</span></div>
-            </div>
-            <div class="accounts-chart">
-              <strong>Dónde cobra el comercio</strong>
-              <div class="stack" aria-label="Cuenta de destino">
-                <button type="button" style="--amount:45.3%;--segment-color:var(--data-primary)" data-account="destination-cbu"
-                  aria-label="45,3 % de pagos acreditados en cuentas bancarias"></button>
-                <button type="button" style="--amount:54.7%;--segment-color:var(--data-teal)" data-account="destination-cvu"
-                  aria-label="54,7 % de pagos acreditados en cuentas de pago"></button>
-              </div>
-              <div class="stack-key"><span><i class="swatch" style="--swatch:var(--data-primary)"></i>CBU 45,3 %</span><span><i
-                    class="swatch" style="--swatch:var(--data-teal)"></i>CVU 54,7 %</span></div>
-            </div>
-            <p class="small" id="account-detail" aria-live="polite">El 54,7 % de los pagos QR se acreditó en cuentas
-              de pago de los comercios (CVU).</p>
-          </article>
-        </div>
-        <article class="panel story-card">
-          <div>
-            <p class="kicker">Caso documentado · Argentina</p>
-            <h3>Problemas para pagar o cobrar con Mercado Pago</h3>
-            <p class="small">El 7 de mayo de 2026 hubo reportes de demoras y fallas en operaciones de la billetera.
-            </p>
-          </div>
-          <a class="button"
-            href="https://www.lagaceta.com.ar/nota/1135907/sociedad/mercado-pagosufrio-caida-masiva-paso-dinero-usuarios.html"
-            target="_blank" rel="noopener">Leer en La Gaceta</a>
-        </article>
-      </div>
-
-      <div class="story-ending story-block">
-        <p class="kicker">Ahora sí: la calidad del software</p>
-        <h2 id="story-quality" tabindex="-1">Tu dinero necesita un sistema que responda.</h2>
-        <p>Eso es <strong>disponibilidad</strong>: poder usar el sistema cuando lo necesitás.</p>
-        <p class="story-takeaway">La calidad también se juega en la caja.</p>
-        <p class="source">Parte de la confiabilidad en <a href="https://www.iso.org/standard/78176.html"
-            target="_blank" rel="noopener">ISO/IEC 25010:2023</a>. Explicación simplificada.</p>
-      </div>
+      <section class="story-ending story-block" id="nombre" tabindex="-1" aria-labelledby="nombre-title">
+        <p class="kicker">Ahora sí tiene nombre</p>
+        <h2 id="nombre-title" tabindex="-1">Tener saldo no es poder usarlo.</h2>
+        <p>Para que puedas usar tu dinero, un sistema debe cumplir tres condiciones:</p>
+        <ul class="ending-list">
+          <li><strong>Disponibilidad:</strong> funcionar cuando lo necesitás.</li>
+          <li><strong>Tolerancia a fallos:</strong> evitar que la falla de una parte interrumpa todo el servicio.</li>
+          <li><strong>Capacidad de recuperarse:</strong> restablecer el servicio después de una falla.</li>
+        </ul>
+        <p>Para quien lo usa, esto se refleja en la <strong>calidad en uso</strong>: lograr su objetivo sin sufrir daños
+          económicos y con confianza.</p>
+        <p class="story-takeaway">Un saldo es una promesa.</p>
+        <p>Esa promesa solo se cumple si responden los sistemas que la respaldan. Por eso es razonable exigirles avisos
+          claros ante una falla, una explicación pública de lo ocurrido y un plan alternativo.</p>
+        <p class="source">Explicación simplificada a partir de <a href="https://www.iso.org/standard/78176.html"
+            target="_blank" rel="noopener">ISO/IEC 25010:2023</a> (calidad del producto) e <a
+            href="https://www.iso.org/standard/78177.html" target="_blank" rel="noopener">ISO/IEC 25019:2023</a>
+          (calidad en uso).</p>
+        <details>
+          <summary>Datos, método y descarga</summary>
+          <p id="method-summary"></p>
+          <p>Lo que no tiene fuente no se dibuja: si falta un dato, dice «sin dato».</p>
+          <button class="button" type="button" id="download-evidence">Descargar los datos y el método (JSON)</button>
+        </details>
+      </section>
     </div>
 
     <section class="view" id="situacion-mundial" aria-labelledby="world-title" hidden>
@@ -1874,6 +1478,29 @@
     {"id":"gm3hh9tw98zw","reported":"2026-11-05T00:29:38.391-03:00","resolved":"2026-11-05T01:07:38.425-03:00","scope":"all","service":"notifications","impact":"major","title":"Demora en avisos de pago (IPN)"},
     {"id":"ypnllmrxgg4l","reported":"2026-11-04T10:13:36.302-03:00","resolved":"2026-11-04T10:20:35.961-03:00","scope":"other","service":"qr","impact":"minor","title":"Incidente en la integración de pagos QR","market":"Chile (MLC)"}
   ]
+  </script>
+  <script type="application/json" id="uk-data">
+  {
+    "source": "https://www.cityam.com/?p=2312873",
+    "status": "verificado",
+    "document": "Treasury Committee del Parlamento británico, respuestas de nueve bancos y sociedades de crédito",
+    "period": {"from": "2023-01", "to": "2025-02"},
+    "total": {"incidents": 158, "hours_at_least": 803, "source": "https://www.cityam.com/?p=2312873", "status": "verificado"},
+    "excluded": {"text": "Los totales no incluyen la falla de Barclays del 31/1 al 2/2/2025 ni las caídas del 28/2/2025.", "source": "https://moneyage.co.uk/millions-of-banking-customers-hit-by-month-of-it-outages-in-last-two-years.php", "status": "verificado"},
+    "banks": [
+      {"name": "Barclays", "incidents": 33, "hours": 93, "source": "https://www.cityam.com/?p=2312873", "status": "verificado",
+        "method": {"text": "Sus horas corresponden solo a los 15 incidentes con impacto en canales y no incluyen la falla del 31/1/2025.", "short": "Horas de solo 15 de sus incidentes", "source": "https://committees.parliament.uk/publications/46937/documents/242221/default/", "status": "verificar"}},
+      {"name": "HSBC UK", "incidents": 32, "hours": 176, "source": "https://www.cityam.com/?p=2312873", "status": "verificado",
+        "method": {"text": "Separa «falla» de «degradación»: informa 1 falla de 13,5 horas y 31 incidentes de degradación que suman 162,5 horas.", "short": "Suma fallas y degradaciones", "source": "https://committees.parliament.uk/publications/46941/documents/242227/default/", "status": "verificar"}},
+      {"name": "Santander UK", "incidents": 32, "hours": null, "source": "https://cyprus-mail.com/2025/03/10/britains-top-banks-clocked-up-33-days-worth-of-it-glitches-in-two-years", "status": "verificado"},
+      {"name": "Nationwide", "incidents": 18, "hours": null, "source": "https://cyprus-mail.com/2025/03/10/britains-top-banks-clocked-up-33-days-worth-of-it-glitches-in-two-years", "status": "verificado"},
+      {"name": "NatWest", "incidents": 13, "hours": 194, "source": "https://www.cityam.com/?p=2312873", "status": "verificado"},
+      {"name": "Lloyds", "incidents": 12, "hours": null, "source": "https://cyprus-mail.com/2025/03/10/britains-top-banks-clocked-up-33-days-worth-of-it-glitches-in-two-years", "status": "verificado"},
+      {"name": "Allied Irish Bank (GB)", "incidents": 9, "hours": null, "source": "https://www.finextra.com/newsarticle/45612/uk-banks-hit-a-month-of-outages-in-the-last-two-years-barclays-to-pay-out-millions-for-it-downtime", "status": "verificar"},
+      {"name": "Danske Bank UK", "incidents": 5, "hours": null, "source": "https://www.finextra.com/newsarticle/45612/uk-banks-hit-a-month-of-outages-in-the-last-two-years-barclays-to-pay-out-millions-for-it-downtime", "status": "verificar"},
+      {"name": "Bank of Ireland UK", "incidents": 4, "hours": null, "source": "https://www.finextra.com/newsarticle/45612/uk-banks-hit-a-month-of-outages-in-the-last-two-years-barclays-to-pay-out-millions-for-it-downtime", "status": "verificar"}
+    ]
+  }
   </script>
   <script type="application/json" id="world-data">
   [
@@ -2042,16 +1669,6 @@
     const trend = [
       [2019, 5.8, 2.9], [2020, 6.3, 2.7], [2021, 8.8, 2.7], [2022, 11.8, 2.8],
       [2023, 16.7, 2.7], [2024, 25.2, 2.9], [2025, 28.6, 1.9], [2026, 32.8, 1.3]
-    ];
-    const volume = [
-      { label: "Transferencias inmediatas de envío", amount: 791.6, growth: 21.9, month: "Septiembre" },
-      { label: "Pagos con tarjeta de débito", amount: 190.7, growth: 7.1, month: "Agosto" },
-      { label: "Pagos con tarjeta de crédito", amount: 147.8, growth: -18.1, month: "Agosto" },
-      { label: "Pagos con transferencia por QR", amount: 122.8, growth: 71.5, month: "Septiembre" },
-      { label: "Pagos con tarjeta prepaga", amount: 48.7, growth: 9.9, month: "Agosto" },
-      { label: "Transferencias inmediatas de ingreso", amount: 44.4, growth: 17.9, month: "Septiembre" },
-      { label: "Extracciones por cajero automático", amount: 37.3, growth: -29, month: "Agosto" },
-      { label: "Viajes pagados con QR", amount: 26.9, growth: null, month: "Septiembre" }
     ];
 
     function node(tag, className, text) {
@@ -2367,111 +1984,7 @@
     }
 
     drawTrend(byId("overview-trend"));
-
-    function fillTrack(value, color) {
-      const track = node("span", "track");
-      track.setAttribute("aria-hidden", "true");
-      const fill = node("span", "fill");
-      fill.style.setProperty("--amount", `${value}%`);
-      fill.style.setProperty("--bar", color);
-      track.append(fill);
-      return track;
-    }
-
-    function labeledBar(label, value, visualization) {
-      const item = button("bar-row");
-      const row = node("span", "bar-label");
-      row.append(node("span", "", label), node("strong", "", value));
-      item.append(row, visualization);
-      return item;
-    }
-
-    const criticalityBars = byId("criticality-bars");
-    const criticalityScope = byId("criticality-scope");
-    const criticalityDetail = byId("criticality-detail");
-    let criticalityMode = "median";
-    let selectedService = "point";
-
-    function statLine(list, label, value) {
-      const row = node("div");
-      row.append(node("dt", "", label), node("dd", "", value));
-      list.append(row);
-    }
-
-    function severityLegend(label, count, color) {
-      const entry = node("span");
-      const swatch = node("i", "swatch");
-      swatch.style.setProperty("--swatch", color);
-      entry.append(swatch, document.createTextNode(`${label} · ${count}`));
-      return entry;
-    }
-
-    function renderCriticalityDetail(entry, all) {
-      const { key, records, durations, middle } = entry;
-      const service = services[key];
-      const largest = records.reduce((longest, record) => record.minutes > longest.minutes ? record : longest);
-      const statistics = node("dl", "stat-list");
-      statLine(statistics, "Avisos publicados", records.length);
-      statLine(statistics, "Mediana de resolución", `${decimal.format(middle)} min`);
-      statLine(statistics, "Intervalo más corto", duration(Math.min(...durations)));
-      statLine(statistics, "Intervalo más largo", duration(largest.minutes));
-      const link = externalLink(`https://status.mercadopago.com/incidents/${largest.id}`, "Consultar el aviso de mayor duración");
-      const major = records.filter((record) => record.impact === "major").length;
-      const minor = records.length - major;
-      const split = node("div", "stack");
-      split.setAttribute("aria-hidden", "true");
-      const severity = node("div", "stack-key");
-      for (const [label, count, color] of [["Mayor", major, "var(--data-violet)"], ["Menor", minor, "var(--data-slate)"]]) {
-        const segment = node("span");
-        segment.style.setProperty("--amount", `${count / records.length * 100}%`);
-        segment.style.setProperty("--segment-color", color);
-        split.append(segment);
-        severity.append(severityLegend(label, count, color));
-      }
-      criticalityDetail.replaceChildren(
-        node("h2", "", service.label), node("p", "small", service.description),
-        statistics, link, node("hr"),
-        node("h3", "small", `Clasificación de los ${records.length} avisos de este servicio`), split, severity
-      );
-    }
-
-    function renderCriticality() {
-      const items = scopedRecords(criticalityScope.value);
-      byId("criticality-chart-description").textContent = criticalityMode === "median"
-        ? "Mediana del tiempo entre el aviso y la resolución informada."
-        : "Cantidad de incidentes publicados por servicio.";
-      const groups = [];
-      for (const key of Object.keys(services)) {
-        const records = items.filter((record) => record.service === key);
-        if (!records.length) continue;
-        const durations = records.map((record) => record.minutes);
-        groups.push({ key, records, durations, middle: median(durations) });
-      }
-      const metric = (entry) => criticalityMode === "median" ? entry.middle : entry.records.length;
-      groups.sort((a, b) => metric(b) - metric(a));
-      const largest = metric(groups[0]);
-      const buttons = new Map();
-      const detail = (entry) => {
-        selectedService = entry.key;
-        for (const [key, item] of buttons) press(item, key === selectedService);
-        renderCriticalityDetail(entry, items);
-      };
-      for (const entry of groups) {
-        const service = services[entry.key];
-        const label = criticalityMode === "median"
-          ? `${decimal.format(entry.middle)} min · n = ${entry.records.length}`
-          : countLabel(entry.records.length, "aviso", "avisos");
-        const row = labeledBar(service.label, label, fillTrack(metric(entry) / largest * 100, service.color));
-        row.addEventListener("click", () => detail(entry));
-        buttons.set(entry.key, row);
-      }
-      criticalityBars.replaceChildren(...buttons.values());
-      detail(groups.find((entry) => entry.key === selectedService) ?? groups[0]);
-    }
-
-    criticalityScope.addEventListener("change", renderCriticality);
-    setSegment("criticality-mode", "mode", (mode) => { criticalityMode = mode; renderCriticality(); });
-    renderCriticality();
+    byId("trend-times").textContent = `${decimal.format(trend[trend.length - 1][1] / trend[0][1])} veces`;
 
     const monthlyQr = 122800000;
     const qrPeriods = {
@@ -2481,70 +1994,15 @@
       minute: [30 * 24 * 60, "pagos por minuto en promedio"],
       second: [30 * 24 * 60 * 60, "pagos por segundo en promedio"]
     };
-    setSegment("qr-period", "period", (period) => {
+    function showQrPeriod(period) {
       const [divisor, label] = qrPeriods[period];
       const value = integer.format(monthlyQr / divisor);
       byId("qr-value").textContent = period === "month" ? value : `≈ ${value}`;
       byId("qr-unit").textContent = label;
-    });
-    const accountText = {
-      "origin-cbu": "El 52,8 % de los pagos QR se inició desde cuentas bancarias (CBU).",
-      "origin-cvu": "El 47,2 % de los pagos QR se inició desde cuentas de pago (CVU).",
-      "destination-cbu": "El 45,3 % de los pagos QR se acreditó en cuentas bancarias de los comercios (CBU).",
-      "destination-cvu": "El 54,7 % de los pagos QR se acreditó en cuentas de pago de los comercios (CVU)."
-    };
-    const accountButtons = document.querySelectorAll("[data-account]");
-    function selectAccount(target) {
-      accountButtons.forEach((item) => press(item, item === target));
-      byId("account-detail").textContent = accountText[target.dataset.account];
     }
-    accountButtons.forEach((item) => item.addEventListener("click", () => selectAccount(item)));
-    selectAccount(document.querySelector('[data-account="destination-cvu"]'));
-
-    function changeText(growth) {
-      return growth === null ? "Sin dato interanual" : `${growth > 0 ? "+" : ""}${decimal.format(growth)} %`;
-    }
-
-    function signedTrack(value) {
-      const track = node("span", "signed-bar");
-      const minimum = -30;
-      const span = 110;
-      track.style.setProperty("--zero", `${-minimum / span * 100}%`);
-      track.setAttribute("aria-hidden", "true");
-      if (value === null) return track;
-      const fill = node("span", "fill");
-      fill.style.setProperty("--left", `${(Math.min(value, 0) - minimum) / span * 100}%`);
-      fill.style.setProperty("--amount", `${Math.abs(value) / span * 100}%`);
-      fill.style.setProperty("--bar", value < 0 ? "var(--data-amber)" : "var(--data-teal)");
-      if (value < 0) fill.style.setProperty("--bar-origin", "right");
-      track.append(fill);
-      return track;
-    }
-
-    let selectedVolume = volume[0];
-    function renderVolume(mode) {
-      const chart = byId("volume-bars");
-      const maximum = Math.max(...volume.map((item) => item.amount));
-      const buttons = new Map();
-      function select(entry) {
-        selectedVolume = entry;
-        for (const [item, target] of buttons) press(target, item === entry);
-        byId("volume-detail").textContent = `${entry.month} de 2026 · ${entry.label} · ${decimal.format(entry.amount)} millones · ${changeText(entry.growth)}${entry.growth === null ? "" : " interanual"}`;
-      }
-      for (const entry of volume) {
-        const quantity = `${decimal.format(entry.amount)} M`;
-        const row = mode === "amount"
-          ? labeledBar(entry.label, quantity, fillTrack(entry.amount / maximum * 100, "var(--data-primary)"))
-          : labeledBar(entry.label, changeText(entry.growth), signedTrack(entry.growth));
-        row.addEventListener("click", () => select(entry));
-        buttons.set(entry, row);
-      }
-      chart.replaceChildren(...buttons.values());
-      select(selectedVolume);
-    }
-    setSegment("volume-mode", "mode", renderVolume);
-    renderVolume("amount");
-
+    setSegment("qr-period", "period", showQrPeriod);
+    showQrPeriod("minute");
+    byId("qr-title").textContent = `Mientras leés esto, se hacen ≈ ${integer.format(monthlyQr / qrPeriods.minute[0])} pagos por minuto con QR`;
     const countries = {
       AR: { name: "Argentina", longitude: -64, latitude: -35 },
       AU: { name: "Australia", longitude: 134, latitude: -25 },
@@ -2919,6 +2377,8 @@
   </script>
   <script src="checkout.js"></script>
   <script src="story.js"></script>
+  <script src="evidencia.js"></script>
+  <script src="avisos.js"></script>
   <script src="world-tour.js"></script>
 </body>
 

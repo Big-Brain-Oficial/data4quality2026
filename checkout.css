@@ -49,8 +49,8 @@ body.gate-closed #vista-general .hero {
   padding-block-end: var(--skip-intro-clearance);
 }
 
-/* Aire arriba al llegar con "Ver el dashboard". */
-.story-block:has(> #story-evidence) { padding-block-start: clamp(2.5rem, 10svh, 6rem); }
+/* Aire arriba al llegar con "Seguir la historia". */
+.story-block:has(> #uk-title) { padding-block-start: clamp(2.5rem, 10svh, 6rem); }
 
 /* Primera pantalla: la situación, con tiempo para leer cada línea */
 .scene {
