@@ -79,7 +79,7 @@
   const banksWithHours = uk.banks.filter(bank => bank.hours !== null).length;
   const longest = incidents.reduce((top, record) => record.minutes > top.minutes ? record : top);
 
-  byId("method-summary").textContent = `Argentina: ${notices.length} avisos que Mercado Pago publicó entre el ${dayMonth(firstDate)} y el ${dayMonth(lastDate)} de ${lastDate.slice(0, 4)}; la duración de cada uno va desde la publicación hasta el cierre. Reino Unido: cifras que el Parlamento pidió a ${uk.banks.length} entidades, tomadas de las notas de prensa enlazadas. Gráfico y pagos con QR: informes del Banco Central.`;
+  byId("method-summary").textContent = `Latam: ${notices.length} avisos que Mercado Pago publicó entre el ${dayMonth(firstDate)} y el ${dayMonth(lastDate)} de ${lastDate.slice(0, 4)}; la duración de cada uno va desde la publicación hasta el cierre. Reino Unido: cifras que el Parlamento pidió a ${uk.banks.length} entidades, tomadas de las notas de prensa enlazadas. Gráfico y pagos con QR: informes del Banco Central.`;
 
   byId("download-evidence").addEventListener("click", () => {
     const evidence = {

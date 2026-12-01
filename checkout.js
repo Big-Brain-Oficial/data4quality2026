@@ -157,7 +157,7 @@
   openButton.addEventListener("click", () => openStory());
   skipIntro.addEventListener("click", () => openStory("instant"));
 
-  // Enter funciona como "siguiente": adelanta el próximo texto y los demás conservan la pausa.
+  // Enter funciona como "siguiente": adelanta la próxima tanda y las demás conservan la pausa.
   // Cuando ya están todos, avanza con el botón de la pantalla.
   function waitingAnimations(scene) {
     return [...scene.querySelectorAll("*")].flatMap(item => item.getAnimations())

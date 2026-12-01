@@ -31,11 +31,11 @@
   byId("uk-caveat").textContent = `${data.excluded.text} Cada banco define «incidente» de forma distinta: HSBC, por ejemplo, separa «falla» de «degradación».`;
 
   let sort = "incidents";
-  let unit = "hours";
 
+  // Las horas van siempre con su equivalente en días, así no hace falta elegir la unidad.
   function time(value) {
     if (value === null) return "sin dato";
-    return unit === "hours" ? `${decimal.format(value)} h` : `${decimal.format(value / 24)} días`;
+    return `${decimal.format(value)} h (${decimal.format(value / 24)} días)`;
   }
 
   const incidentsLabel = bank => countLabel(bank.incidents, "incidente", "incidentes");
@@ -60,7 +60,7 @@
       const fill = node("span", "fill");
       fill.style.setProperty("--amount", `${bank[field] / largest * 100}%`);
       track.append(fill);
-      let detail = byHours ? incidentsLabel(bank) : `Tiempo: ${time(bank.hours)}`;
+      let detail = byHours ? incidentsLabel(bank) : `Duración: ${time(bank.hours)}`;
       if (bank.method && bank.hours !== null) detail += ` · ${bank.method.short}`;
       row.append(label, track, node("span", "small", detail));
       return row;
@@ -68,23 +68,22 @@
 
     const coverage = byId("uk-coverage");
     coverage.hidden = !byHours;
-    coverage.textContent = `${withHours.length} de ${banks.length} entidades informan horas en las fuentes que pudimos leer. No se suman: las ${integer.format(hours)} horas son el total publicado para las ${banks.length}.`;
+    coverage.textContent = `${withHours.length} de ${banks.length} entidades informan cuánto duraron sus incidentes en las fuentes que pudimos leer. No se suman: las ${integer.format(hours)} horas son el total publicado para las ${banks.length}.`;
 
     const leader = ordered[0];
     let reading;
     if (byHours) {
-      reading = `Por horas, primero ${leader.name}: ${time(leader.hours)} en ${incidentsLabel(leader)}. En cantidad de incidentes está en el puesto ${rank(leader, banks, "incidents")} de ${banks.length}.`;
+      reading = `Por duración, primero ${leader.name}: ${time(leader.hours)} en ${incidentsLabel(leader)}. En cantidad de incidentes está en el puesto ${rank(leader, banks, "incidents")} de ${banks.length}.`;
     } else {
       reading = `Por incidentes, primero ${leader.name}: ${incidentsLabel(leader)}. `;
       reading += leader.hours === null
-        ? "No tenemos sus horas."
-        : `En tiempo (${time(leader.hours)}) está en el puesto ${rank(leader, withHours, "hours")} de las ${withHours.length} con dato.`;
+        ? "No sabemos cuánto duraron."
+        : `En duración está en el puesto ${rank(leader, withHours, "hours")} de las ${withHours.length} con dato.`;
     }
     byId("uk-reading").textContent = reading;
   }
 
   setSegment("uk-sort", "sort", value => { sort = value; render(); });
-  setSegment("uk-unit", "unit", value => { unit = value; render(); });
   render();
 
   for (const bank of banks.filter(item => item.method)) {
@@ -94,6 +93,6 @@
   }
   const missing = banks.filter(bank => bank.hours === null).map(bank => bank.name);
   if (missing.length) {
-    byId("uk-method").append(node("li", "", `Sin dato de horas: ${new Intl.ListFormat("es-AR").format(missing)}.`));
+    byId("uk-method").append(node("li", "", `Sin dato de duración: ${new Intl.ListFormat("es-AR").format(missing)}.`));
   }
 })();
