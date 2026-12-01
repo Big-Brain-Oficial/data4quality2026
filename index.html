@@ -8,7 +8,8 @@
     content="Tenés dinero. Pero… ¿podés usarlo? Una historia interactiva sobre pagos cotidianos, incidentes documentados y calidad del software.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Data4Quality | Pagos digitales y disponibilidad</title>
-  <link rel="stylesheet" href="brand.css">
+  <!-- Al cambiar un CSS o JS, subir el número de ?v= para que el navegador no use la copia en caché. -->
+  <link rel="stylesheet" href="brand.css?v=2">
   <style>
     *,
     *::before,
@@ -978,8 +979,8 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="story.css">
-  <link rel="stylesheet" href="checkout.css">
+  <link rel="stylesheet" href="story.css?v=2">
+  <link rel="stylesheet" href="checkout.css?v=2">
 </head>
 
 <body>
@@ -1210,7 +1211,7 @@
           <p class="case-story">Paola Mereu, de 39 años, había vendido su casa. Con su esposo, sus dos hijas de 1 y 7
             años y todas sus cosas en un camión de mudanza, esperaba frente a la casa nueva.</p>
           <p class="case-story">A la 1 de la tarde llamó su abogado: el banco Barclays tenía problemas y la compra no se
-            podía completar. A las 5 seguía sin solución.</p>
+            podía completar.</p>
           <blockquote class="case-quote">«Estamos prácticamente sin casa».</blockquote>
           <p class="case-context">La falla informática afectó a miles de clientes y recién terminó de resolverse el
             domingo. El banco indicó que no fue un ciberataque.</p>
@@ -2355,11 +2356,11 @@
     renderWorld();
     syncView();
   </script>
-  <script src="checkout.js"></script>
-  <script src="story.js"></script>
-  <script src="evidencia.js"></script>
-  <script src="avisos.js"></script>
-  <script src="world-tour.js"></script>
+  <script src="checkout.js?v=2"></script>
+  <script src="story.js?v=2"></script>
+  <script src="evidencia.js?v=2"></script>
+  <script src="avisos.js?v=2"></script>
+  <script src="world-tour.js?v=2"></script>
 </body>
 
 </html>
