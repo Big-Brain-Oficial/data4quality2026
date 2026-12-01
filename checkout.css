@@ -330,25 +330,29 @@ body.gate-closed #vista-general .hero {
 .pending-time { color: var(--color-muted); font-size: 2rem; font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
 .app-note { color: var(--color-muted); font-size: .83rem; line-height: 1.45; }
 
+/* El error entra entero en la pantalla, sin scroll: el aviso queda centrado y los botones abajo. */
 .error-mark {
   display: grid;
   flex: none;
   place-items: center;
-  width: 5rem;
-  height: 5rem;
+  width: clamp(3.5rem, calc(var(--phone-height) * .11), 4.5rem);
+  aspect-ratio: 1;
   border-radius: 50%;
   background: var(--color-danger);
   color: #fff;
-  box-shadow: 0 0 0 .8rem var(--color-danger-bg);
+  box-shadow: 0 0 0 .6rem var(--color-danger-bg);
   animation: error-pop .45s var(--ease-out) both;
 }
 
-.error-mark svg { width: 2.8rem; height: 2.8rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
-.error-title { margin-top: .8rem; color: var(--color-danger); font-size: 1.45rem; font-weight: var(--weight-display); letter-spacing: -.03em; }
-.error-balance { display: grid; gap: .15rem; width: 100%; padding: .8rem; border-radius: 1rem; background: var(--color-base); }
+.error-mark svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.error-title { margin-top: .75rem; color: var(--color-danger); font-size: 1.35rem; font-weight: var(--weight-display); letter-spacing: -.03em; line-height: 1.2; text-wrap: balance; }
+.error-title + .app-note { text-wrap: balance; }
+.error-balance { display: grid; flex: none; width: 100%; margin-top: .35rem; padding: .65rem; border-radius: 1rem; background: var(--color-base); line-height: 1.4; }
 .error-balance strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .app-center .app-primary, .app-center .app-secondary { width: 100%; }
+.app-center .app-secondary { min-height: var(--target-min); }
 .app-center .error-mark { margin-top: auto; }
+.app-screen[data-screen="failed"] { gap: .45rem; padding-block: .9rem .25rem; }
 
 /* Con el resto abierto, el caso ya fue leído: no se vuelve a animar al regresar. */
 body:not(.gate-closed) .case-panel > * { animation: none; }
