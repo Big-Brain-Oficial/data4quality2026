@@ -108,17 +108,16 @@ body.on-cover .bottom-bar { translate: 0 100%; visibility: hidden; }
   animation: none;
 }
 
-/* Todos los textos entran con la misma pausa. Para cambiar el ritmo, ajustar --beat.
-   Enter adelanta el siguiente (ver checkout.js). */
+/* Los textos entran en tres tandas: el título, la situación y lo que está en rosa. La situación
+   queda el doble de tiempo, porque es lo más largo de leer. Para cambiar el ritmo, ajustar --beat.
+   Enter adelanta la tanda siguiente (ver checkout.js). */
 .story-flow {
   --beat: 2s;
-  --intro-action-delay: calc(.3s + var(--beat) * 5);
+  --intro-action-delay: calc(.3s + var(--beat) * 3);
   --skip-intro-clearance: calc(var(--target-min) + 2rem + env(safe-area-inset-bottom));
 }
-.scene-lines li:nth-child(1) { --delay: calc(.3s + var(--beat)); }
-.scene-lines li:nth-child(2) { --delay: calc(.3s + var(--beat) * 2); }
-.scene-lines li:nth-child(3) { --delay: calc(.3s + var(--beat) * 3); }
-.scene .scene-punch { max-width: 30ch; color: var(--color-brand); font-size: clamp(1.45rem, 1rem + 1.6vw, 2.2rem); font-weight: var(--weight-display); letter-spacing: -.025em; line-height: 1.2; --delay: calc(.3s + var(--beat) * 4); }
+.scene-lines li { --delay: calc(.3s + var(--beat)); }
+.scene .scene-punch { max-width: 30ch; color: var(--color-brand); font-size: clamp(1.45rem, 1rem + 1.6vw, 2.2rem); font-weight: var(--weight-display); letter-spacing: -.025em; line-height: 1.2; --delay: var(--intro-action-delay); }
 .intro { padding-block-end: var(--skip-intro-clearance); }
 .intro .gate-button { --delay: var(--intro-action-delay); }
 
@@ -149,9 +148,11 @@ body.on-cover .bottom-bar { translate: 0 100%; visibility: hidden; }
   animation: intro-progress calc(var(--intro-action-delay) + .5s) linear both;
 }
 
-/* El caso real, al costado del celular */
+/* El caso real, al costado del celular. También entra en tres tandas: lo que está en rosa,
+   lo que le pasó a Paola y, de la frase para abajo, todo junto. */
 .case-panel {
   --beat: 1s;
+  --last-group-delay: calc(.6s + var(--beat) * 3);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -173,11 +174,10 @@ body.on-cover .bottom-bar { translate: 0 100%; visibility: hidden; }
 
 .case-panel h1:focus { outline: none; }
 .case-story { font-size: clamp(1rem, .9rem + .25vw, 1.1rem); line-height: 1.5; --delay: calc(.6s + var(--beat)); }
-.case-story + .case-story { --delay: calc(.6s + var(--beat) * 2); }
-.case-quote { margin: 0; font-size: clamp(1.2rem, 1rem + .7vw, 1.6rem); font-weight: var(--weight-bold); letter-spacing: -.02em; line-height: 1.25; --delay: calc(.6s + var(--beat) * 3); }
-.case-context { color: var(--color-muted); font-size: .95rem; line-height: 1.5; --delay: calc(.6s + var(--beat) * 4); }
-.case-panel .gate-button { --delay: calc(.6s + var(--beat) * 5); }
-.case-source { color: var(--color-muted); font-size: var(--font-1); line-height: 1.45; --delay: calc(.6s + var(--beat) * 5); }
+.case-quote { margin: 0; font-size: clamp(1.2rem, 1rem + .7vw, 1.6rem); font-weight: var(--weight-bold); letter-spacing: -.02em; line-height: 1.25; --delay: var(--last-group-delay); }
+.case-context { color: var(--color-muted); font-size: .95rem; line-height: 1.5; --delay: var(--last-group-delay); }
+.case-panel .gate-button { --delay: var(--last-group-delay); }
+.case-source { color: var(--color-muted); font-size: var(--font-1); line-height: 1.45; --delay: var(--last-group-delay); }
 .case-source a { color: var(--color-muted); }
 
 /* Celular */

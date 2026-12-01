@@ -253,6 +253,11 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 
 
 .chart { container: trend-chart / inline-size; min-width: 0; }
+/* «Pagos electrónicos» va en verde, en el gráfico y en la cifra del título: en rosa oscuro
+   parecía rojo, como si fuera algo malo. */
+#escala { --data-electronic: #0b6552; }
+#vista-general #trend-times { color: var(--data-electronic); }
+#overview-trend { --data-area-top: rgb(11 101 82 / .25); --data-area-bottom: rgb(11 101 82 / .05); }
 .chart .trend-year-control { display: none; }
 .trend-year-control select { max-width: 12rem; }
 @container trend-chart (max-width: 390px) {
@@ -274,6 +279,8 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 .uk-total strong { font-size: clamp(var(--font-4), 3.6vw, var(--font-6)); letter-spacing: -.03em; line-height: 1.15; }
 .uk-link { display: grid; justify-items: center; color: var(--color-muted); font-size: var(--font-1); font-weight: var(--weight-semibold); line-height: 1.2; }
 .uk-arrow { font-size: var(--font-5); line-height: 1; }
+.uk-controls { align-items: center; }
+.uk-controls > span { font-size: var(--font-2); font-weight: var(--weight-semibold); }
 .uk-coverage { margin-block-start: var(--space-3); }
 .uk-bars { padding: 0; list-style: none; }
 .uk-row { display: grid; gap: var(--space-1); padding-block: var(--space-2); font-size: .9rem; }
@@ -304,7 +311,8 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 .notice-cell[aria-pressed="true"] { border-color: var(--color-surface); outline: 3px solid var(--color-ink); outline-offset: 0; }
 .notice-cell:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .notice-date { border-block-start: 1px solid var(--color-control-line); color: var(--color-muted); font-size: var(--font-1); text-align: center; }
-.notice-detail { display: grid; gap: var(--space-1); align-content: start; justify-items: start; min-height: 9rem; line-height: 1.5; }
+/* Mide lo que ocupa su texto: sin aviso elegido es corto y al elegir uno se agranda. */
+.notice-detail { display: grid; gap: var(--space-1); align-content: start; justify-items: start; line-height: 1.5; }
 .notice-detail strong { color: var(--color-brand); }
 .notice-limits { margin: 0; padding-inline-start: 1.4rem; text-align: justify; hyphens: auto; }
 .notice-list { margin: 0; padding-inline-start: 2rem; line-height: 1.5; }

@@ -9,7 +9,7 @@
 
   const stops = [
     ["no-fue-un-dia", "Reino Unido"],
-    ["y-aca", "Argentina"],
+    ["y-aca", "Latam"],
     ["escala", "En números"],
     ["disponibilidad", "El 99%"],
     ["nombre", "El cierre"]

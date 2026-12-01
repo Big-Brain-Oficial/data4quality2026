@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Data4Quality | Pagos digitales y disponibilidad</title>
   <!-- Al cambiar un CSS o JS, subir el número de ?v= para que el navegador no use la copia en caché. -->
-  <link rel="stylesheet" href="brand.css?v=14">
+  <link rel="stylesheet" href="brand.css?v=18">
   <style>
     *,
     *::before,
@@ -979,12 +979,12 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="story.css?v=14">
-  <link rel="stylesheet" href="checkout.css?v=14">
-  <link rel="stylesheet" href="disponibilidad.css?v=14">
-  <link rel="stylesheet" href="viaje.css?v=14">
-  <link rel="stylesheet" href="casos.css?v=14">
-  <link rel="stylesheet" href="celular.css?v=14">
+  <link rel="stylesheet" href="story.css?v=18">
+  <link rel="stylesheet" href="checkout.css?v=18">
+  <link rel="stylesheet" href="disponibilidad.css?v=18">
+  <link rel="stylesheet" href="viaje.css?v=18">
+  <link rel="stylesheet" href="casos.css?v=18">
+  <link rel="stylesheet" href="celular.css?v=18">
 </head>
 
 <body>
@@ -1247,14 +1247,11 @@
         <p class="uk-total" id="uk-total"></p>
         <p class="small" id="uk-caveat"></p>
         <div class="panel">
-          <div class="controls">
-            <div class="segment" id="uk-sort" role="group" aria-label="Ordenar las entidades">
-              <button type="button" data-sort="incidents" aria-pressed="true">Por incidentes</button>
-              <button type="button" data-sort="hours" aria-pressed="false">Por horas</button>
-            </div>
-            <div class="segment" id="uk-unit" role="group" aria-label="Unidad de tiempo">
-              <button type="button" data-unit="hours" aria-pressed="true">Horas</button>
-              <button type="button" data-unit="days" aria-pressed="false">Días</button>
+          <div class="controls uk-controls">
+            <span id="uk-sort-label">Ordenar los bancos por</span>
+            <div class="segment" id="uk-sort" role="group" aria-labelledby="uk-sort-label">
+              <button type="button" data-sort="incidents" aria-pressed="true">Cantidad de incidentes</button>
+              <button type="button" data-sort="hours" aria-pressed="false">Duración</button>
             </div>
           </div>
           <p class="small uk-coverage" id="uk-coverage" hidden></p>
@@ -1277,7 +1274,7 @@
       </section>
 
       <section class="story-block" id="y-aca" tabindex="-1" aria-labelledby="y-aca-title">
-        <p class="kicker">Argentina · noviembre de 2026</p>
+        <p class="kicker">Latam · noviembre de 2026</p>
         <h2 id="y-aca-title" tabindex="-1">¿Y acá?</h2>
         <p id="aviso-intro"></p>
         <div class="panel notice-panel">
@@ -1352,7 +1349,6 @@
 
       <section class="story-block nines" id="disponibilidad" tabindex="-1" aria-labelledby="nines-title">
         <div class="nines-step">
-          <p class="kicker">Disponibilidad</p>
           <h2 id="nines-title">Tu banco funciona <strong class="nines-big">99%</strong> del tiempo.</h2>
           <p class="nines-note">Suena muy bien, ¿no?</p>
           <div class="nines-year" aria-hidden="true">
@@ -1437,7 +1433,6 @@
         <details>
           <summary>Datos, método y descarga</summary>
           <p id="method-summary"></p>
-          <p>Lo que no tiene fuente no se dibuja: si falta un dato, dice «sin dato».</p>
           <button class="button" type="button" id="download-evidence">Descargar los datos y el método (JSON)</button>
         </details>
       </section>
@@ -1967,7 +1962,7 @@
 
     function drawTrend(container) {
       const series = [
-        { label: "Pagos electrónicos", color: "--data-primary", column: 1, shown: true },
+        { label: "Pagos electrónicos", color: "--data-electronic", column: 1, shown: true },
         { label: "Extracciones de efectivo", color: "--data-teal", column: 2, shown: true }
       ];
       const legend = node("div", "legend");
@@ -2532,13 +2527,13 @@
     renderWorld();
     syncView();
   </script>
-  <script src="checkout.js?v=14"></script>
-  <script src="story.js?v=14"></script>
-  <script src="evidencia.js?v=14"></script>
-  <script src="avisos.js?v=14"></script>
-  <script src="disponibilidad.js?v=14"></script>
-  <script src="world-tour.js?v=14"></script>
-  <script src="viaje.js?v=14"></script>
+  <script src="checkout.js?v=18"></script>
+  <script src="story.js?v=18"></script>
+  <script src="evidencia.js?v=18"></script>
+  <script src="avisos.js?v=18"></script>
+  <script src="disponibilidad.js?v=18"></script>
+  <script src="world-tour.js?v=18"></script>
+  <script src="viaje.js?v=18"></script>
 </body>
 
 </html>
