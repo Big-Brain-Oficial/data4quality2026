@@ -2,17 +2,71 @@
 
 // Entrada de cada bloque, resumen del método y descarga de los datos que muestra la historia.
 (() => {
+  // Cuenta desde cero hasta la cifra que ya muestra el elemento y termina en el texto original.
+  function countUp(item) {
+    const text = item.textContent;
+    const found = text.match(/\d[\d.]*(,\d+)?/);
+    if (!found || reducedMotion.matches) return;
+    const value = Number(found[0].replaceAll(".", "").replace(",", "."));
+    const decimals = found[1] ? found[1].length - 1 : 0;
+    const format = new Intl.NumberFormat("es-AR", { useGrouping: "always", minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    // Los lectores de pantalla no tienen que anunciar los valores intermedios.
+    const live = item.closest("[aria-live]");
+    const politeness = live?.getAttribute("aria-live");
+    live?.setAttribute("aria-live", "off");
+    let written = text;
+    let start;
+    const finish = () => setTimeout(() => live?.setAttribute("aria-live", politeness));
+    const tick = now => {
+      // Si otro control cambió el texto (por ejemplo, la unidad de tiempo), se deja de contar.
+      if (item.textContent !== written) return finish();
+      start ??= now;
+      const progress = Math.min(1, (now - start) / 1400);
+      const eased = 1 - (1 - progress) ** 3;
+      written = progress === 1 ? text : text.replace(found[0], format.format(value * eased));
+      item.textContent = written;
+      if (progress < 1) requestAnimationFrame(tick);
+      else finish();
+    };
+    requestAnimationFrame(tick);
+  }
+
   if ("IntersectionObserver" in window) {
-    const storyBlocks = document.querySelectorAll("#vista-general > :is(.hero, .story-block, .story-data)");
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
           entry.target.classList.add("reveal-visible");
           reveal.unobserve(entry.target);
+          for (const number of entry.target.querySelectorAll("#uk-total strong, #qr-value, #trend-times")) countUp(number);
         }
       }
-    }, { threshold: 0.06 });
-    for (const block of storyBlocks) reveal.observe(block);
+    }, { rootMargin: "0px 0px -8% 0px" });
+    for (const item of document.querySelectorAll("#vista-general :is(.story-block:not(.nines), .nines-step) > *, #situacion-mundial :is(.page-heading, .globe-panel, .world-catalog) > *")) {
+      item.classList.add("reveal");
+      reveal.observe(item);
+    }
+    // El separador no sube: se traza de izquierda a derecha.
+    for (const divider of document.querySelectorAll("#vista-general .divider")) {
+      divider.classList.add("draw");
+      reveal.observe(divider);
+    }
+
+    // Arriba de todo, con el celular a la vista, se esconde el menú inferior.
+    new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle("on-cover", entry.intersectionRatio > .85);
+    }, { threshold: [0, .85, .9] }).observe(document.querySelector("#vista-general .phone"));
+  }
+
+  // El fondo llega al rosa fuerte justo donde empiezan los textos claros, mida lo que mida la historia.
+  for (const view of [storyView, worldView]) {
+    const firstDark = view.querySelector(".on-dark");
+    // Una vista sin tramo oscuro no necesita calcular dónde empieza.
+    if (!firstDark) continue;
+    new ResizeObserver(() => {
+      if (!firstDark.offsetHeight) return;
+      const turn = firstDark.getBoundingClientRect().top - view.getBoundingClientRect().top;
+      view.style.setProperty("--turn", `${Math.round(turn)}px`);
+    }).observe(view);
   }
 
   const uk = embedded("uk-data");

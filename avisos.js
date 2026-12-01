@@ -51,8 +51,10 @@
   function render(scope) {
     const selection = [...scopedRecords(scope)].sort(oldestFirst);
     const cells = [];
-    byId("aviso-grid").replaceChildren(...days.map(day => {
+    byId("aviso-grid").replaceChildren(...days.map((day, index) => {
       const column = node("div", "notice-day");
+      // Las columnas caen en orden, de izquierda a derecha.
+      column.style.setProperty("--column", index);
       const stack = node("div", "notice-stack");
       for (const record of selection.filter(item => dayOf(item) === day)) {
         const cell = button("notice-cell notice-chip", initials[record.service]);

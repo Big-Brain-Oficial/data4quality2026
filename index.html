@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Data4Quality | Pagos digitales y disponibilidad</title>
   <!-- Al cambiar un CSS o JS, subir el número de ?v= para que el navegador no use la copia en caché. -->
-  <link rel="stylesheet" href="brand.css?v=2">
+  <link rel="stylesheet" href="brand.css?v=12">
   <style>
     *,
     *::before,
@@ -979,8 +979,11 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="story.css?v=2">
-  <link rel="stylesheet" href="checkout.css?v=2">
+  <link rel="stylesheet" href="story.css?v=12">
+  <link rel="stylesheet" href="checkout.css?v=12">
+  <link rel="stylesheet" href="disponibilidad.css?v=12">
+  <link rel="stylesheet" href="viaje.css?v=12">
+  <link rel="stylesheet" href="casos.css?v=12">
 </head>
 
 <body>
@@ -1045,9 +1048,13 @@
       </symbol>
     </svg>
     <div class="dialog-header">
-      <h2 id="developers-title">Desarrollado por</h2>
+      <div>
+        <p class="kicker">Data4Quality</p>
+        <h2 id="developers-title">Desarrollado por</h2>
+      </div>
+      <!-- También se cierra tocando afuera de la ventana o con Escape. -->
       <form method="dialog">
-        <button class="button" type="submit" autofocus>Cerrar</button>
+        <button class="developers-close" type="submit" aria-label="Cerrar" autofocus>×</button>
       </form>
     </div>
     <ul class="developer-list" role="list">
@@ -1334,7 +1341,81 @@
         </article>
       </section>
 
-      <section class="story-ending story-block" id="nombre" tabindex="-1" aria-labelledby="nombre-title">
+      <!-- Separador: la línea cae y vuelve, como un servicio que se interrumpe. -->
+      <div class="divider" aria-hidden="true">
+        <svg viewBox="0 0 1200 64" preserveAspectRatio="xMidYMid slice">
+          <path d="M0 22H520c24 0 18 28 42 28h50c26 0 22-28 52-28H1200" />
+          <circle cx="664" cy="22" r="6" />
+        </svg>
+      </div>
+
+      <section class="story-block nines" id="disponibilidad" tabindex="-1" aria-labelledby="nines-title">
+        <div class="nines-step">
+          <p class="kicker">Disponibilidad</p>
+          <h2 id="nines-title">Tu banco funciona <strong class="nines-big">99%</strong> del tiempo.</h2>
+          <p class="nines-note">Suena muy bien, ¿no?</p>
+          <div class="nines-year" aria-hidden="true">
+            <div class="nines-grid"></div>
+            <p class="nines-caption">Un año: cada cuadrado es un día</p>
+          </div>
+          <p class="nines-hint" aria-hidden="true">↓</p>
+        </div>
+
+        <div class="nines-step" data-availability="99.999">
+          <p class="nines-lead">Si funciona el <b>99,999%</b>, puede estar caído</p>
+          <p class="nines-big" data-time></p>
+          <p class="nines-note">por año. Casi nada.</p>
+          <div class="nines-day" aria-hidden="true">
+            <div class="nines-bar"><span></span></div>
+            <p class="nines-scale"><span>0 h</span><span>12 h</span><span>24 h</span></p>
+            <p class="nines-caption">Un solo día</p>
+          </div>
+        </div>
+
+        <div class="nines-step" data-availability="99.99" data-from="99.999">
+          <p class="nines-lead">Con <b>99,99%</b>, ya son</p>
+          <p class="nines-big" data-time></p>
+          <p class="nines-note">por año. Todavía se aguanta.</p>
+          <div class="nines-day" aria-hidden="true">
+            <div class="nines-bar"><span></span></div>
+            <p class="nines-scale"><span>0 h</span><span>12 h</span><span>24 h</span></p>
+            <p class="nines-caption">Un solo día</p>
+          </div>
+        </div>
+
+        <div class="nines-step on-dark" data-availability="99.9" data-from="99.99">
+          <p class="nines-lead">Con <b>99,9%</b>, son</p>
+          <p class="nines-big" data-time></p>
+          <p class="nines-note">por año. Más que una jornada de trabajo.</p>
+          <div class="nines-day" aria-hidden="true">
+            <div class="nines-bar"><span></span></div>
+            <p class="nines-scale"><span>0 h</span><span>12 h</span><span>24 h</span></p>
+            <p class="nines-caption">Un solo día</p>
+          </div>
+        </div>
+
+        <div class="nines-step on-dark" data-availability="99" data-from="99.9">
+          <p class="nines-lead">¿Y ese <b>99%</b> que sonaba tan bien?</p>
+          <p class="nines-big" data-time></p>
+          <p class="nines-note">por año sin servicio.</p>
+          <div class="nines-year" aria-hidden="true">
+            <div class="nines-grid"></div>
+            <p class="nines-caption">Un año: cada cuadrado es un día</p>
+          </div>
+        </div>
+
+        <div class="nines-step on-dark" data-availability="99" data-scatter>
+          <p class="nines-lead">Y no te dice cuándo.</p>
+          <p class="nines-note">¿Y si es el día que te mudás?</p>
+          <div class="nines-year" aria-hidden="true">
+            <div class="nines-grid"></div>
+            <p class="nines-caption">Un año: cada cuadrado es un día</p>
+          </div>
+          <p class="source">Ejemplo hipotético. Cuentas sobre un año de 365 días.</p>
+        </div>
+      </section>
+
+      <section class="story-ending story-block on-dark" id="nombre" tabindex="-1" aria-labelledby="nombre-title">
         <p class="kicker">Ahora sí tiene nombre</p>
         <h2 id="nombre-title" tabindex="-1">Tener saldo no es poder usarlo.</h2>
         <p>Para que puedas usar tu dinero, un sistema debe cumplir tres condiciones:</p>
@@ -1425,6 +1506,39 @@
   <noscript>
     <p class="note">Activá JavaScript en el navegador para usar los gráficos y abrir los casos en otros países.</p>
   </noscript>
+
+  <!-- Recorrido: el camión de la mudanza avanza con el scroll hasta la casa (ver viaje.js). -->
+  <nav class="trip" id="trip" aria-label="Recorrido de la historia">
+    <div class="trip-road">
+      <ol class="trip-stops" id="trip-stops"></ol>
+      <span class="trip-truck" aria-hidden="true">
+        <!-- Camión de mudanza visto desde arriba, mirando hacia abajo: ruedas a los dos lados,
+             caja, cabina con parabrisas, espejos y faros adelante. -->
+        <svg viewBox="0 0 36 54">
+          <g class="truck-tyre">
+            <rect x="1" y="5" width="6" height="10" rx="2" /><rect x="29" y="5" width="6" height="10" rx="2" />
+            <rect x="1" y="18" width="6" height="10" rx="2" /><rect x="29" y="18" width="6" height="10" rx="2" />
+            <rect x="2.500" y="35" width="6" height="9" rx="2" /><rect x="27.500" y="35" width="6" height="9" rx="2" />
+          </g>
+          <rect class="truck-link" x="13" y="31" width="10" height="5" />
+          <rect class="truck-box" x="4" y="1" width="28" height="32" rx="3" />
+          <path class="truck-ridge" d="M10 9h16M10 17h16M10 25h16" />
+          <path class="truck-mirror" d="M8 41H1.500v3.500M28 41h6.500v3.500" />
+          <path class="truck-cab" d="M7 37a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v9c0 4.500-5 7-11 7S7 50.500 7 46z" />
+          <path class="truck-glass" d="M10 43c4-1.800 12-1.800 16 0l-1.500 4.500c-3.500 1.400-9.500 1.400-13 0z" />
+          <circle class="truck-lamp" cx="11.500" cy="50" r="1.600" /><circle class="truck-lamp" cx="24.500" cy="50" r="1.600" />
+          <g class="trip-lights">
+            <circle cx="6" cy="3" r="2.600" /><circle cx="30" cy="3" r="2.600" />
+            <circle cx="9" cy="37" r="2.300" /><circle cx="27" cy="37" r="2.300" />
+          </g>
+        </svg>
+      </span>
+      <span class="trip-bubble" id="trip-bubble" aria-hidden="true"></span>
+    </div>
+    <span class="trip-house" aria-hidden="true"><svg viewBox="0 0 24 24">
+        <path d="M15 21v-7H9v7M3 10l9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      </svg></span>
+  </nav>
 
   <script type="application/json" id="incident-data">
   [
@@ -1741,6 +1855,27 @@
     byId("show-developers").addEventListener("click", () => developersDialog.showModal());
     developersDialog.addEventListener("submit", closeDevelopers);
     developersDialog.addEventListener("cancel", closeDevelopers);
+
+    // Tocar el fondo también cierra. El toque tiene que empezar y terminar afuera, para que
+    // arrastrar desde adentro (por ejemplo, al seleccionar un nombre) no la cierre.
+    const outsideDialog = (event) => {
+      if (event.target !== developersDialog) return false;
+      const box = developersDialog.getBoundingClientRect();
+      return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+    };
+    let pressedOutside = false;
+    developersDialog.addEventListener("pointerdown", (event) => { pressedOutside = outsideDialog(event); });
+    developersDialog.addEventListener("click", (event) => {
+      if (pressedOutside && outsideDialog(event)) closeDevelopers(event);
+    });
+
+    // Un círculo con las iniciales de cada integrante.
+    for (const name of developersDialog.querySelectorAll(".developer-list strong")) {
+      const initials = name.textContent.split(" ").map((word) => word[0]).join("");
+      const avatar = node("span", "developer-avatar", initials);
+      avatar.setAttribute("aria-hidden", "true");
+      name.before(avatar);
+    }
 
     async function closeDevelopers(event) {
       event.preventDefault();
@@ -2376,11 +2511,13 @@
     renderWorld();
     syncView();
   </script>
-  <script src="checkout.js?v=2"></script>
-  <script src="story.js?v=2"></script>
-  <script src="evidencia.js?v=2"></script>
-  <script src="avisos.js?v=2"></script>
-  <script src="world-tour.js?v=2"></script>
+  <script src="checkout.js?v=12"></script>
+  <script src="story.js?v=12"></script>
+  <script src="evidencia.js?v=12"></script>
+  <script src="avisos.js?v=12"></script>
+  <script src="disponibilidad.js?v=12"></script>
+  <script src="world-tour.js?v=12"></script>
+  <script src="viaje.js?v=12"></script>
 </body>
 
 </html>
