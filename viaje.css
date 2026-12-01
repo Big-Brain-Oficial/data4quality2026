@@ -1,0 +1,138 @@
+/* Camino con el camión de la mudanza: a la derecha en pantallas anchas, arriba en las angostas. */
+
+.trip {
+  --progress: 0;
+  /* Colores sobre fondo claro; la clase «night» los cambia sobre el rosa oscuro. */
+  --rail-bg: rgb(251 224 235 / .78);
+  --rail-line: rgb(140 15 75 / .28);
+  --road: rgb(140 15 75 / .35);
+  --done: #9d1756;
+  --stop-fill: #fbe0eb;
+  --truck-box: #9d1756;
+  --truck-cab: #5a0b33;
+  --truck-glass: #ffd3e4;
+  position: fixed;
+  z-index: 4;
+  top: 6svh;
+  bottom: calc(var(--bottom-bar-height) + 1.5rem);
+  right: .5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 3.25rem;
+  padding-block: 1.5rem .5rem;
+  border: 1px solid var(--rail-line);
+  border-radius: 999px;
+  background: var(--rail-bg);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgb(60 6 34 / .18);
+  transition: opacity var(--motion-enter), translate var(--motion-enter) var(--ease-out), visibility var(--motion-enter), background-color var(--motion-enter), border-color var(--motion-enter);
+}
+.trip.night {
+  --rail-bg: rgb(255 214 230 / .14);
+  --rail-line: rgb(255 214 230 / .34);
+  --road: rgb(255 214 230 / .4);
+  --done: #ffd3e4;
+  --stop-fill: #6d1441;
+  --truck-box: #ffd3e4;
+  --truck-cab: #ff8fbb;
+  --truck-glass: #5a0b33;
+}
+/* Aparece solo dentro de la historia, después de la portada. */
+body:is(.gate-closed, .on-cover) .trip,
+body:has(#vista-general[hidden]) .trip { opacity: 0; visibility: hidden; translate: 150% 0; }
+
+/* El margen de abajo deja que el camión frene justo antes de la casa. */
+.trip-road { position: relative; flex: 1; width: 100%; margin-block-end: 1.6rem; }
+/* La ruta punteada y, encima, el tramo ya recorrido. */
+.trip-road::before,
+.trip-road::after { content: ""; position: absolute; left: calc(50% - 2px); top: 0; width: 4px; border-radius: 2px; }
+.trip-road::before { height: 100%; background: repeating-linear-gradient(var(--road) 0 7px, transparent 7px 13px); }
+.trip-road::after { height: calc(var(--progress) * 100%); background: var(--done); }
+
+.trip-stops { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.trip-stops li { position: absolute; left: 50%; top: calc(var(--at, 0) * 100%); z-index: 1; translate: -50% -50%; }
+.trip-stop { position: relative; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; background: none; }
+.trip-stop::before { content: ""; width: .8rem; height: .8rem; border: 3px solid var(--road); border-radius: 50%; background: var(--stop-fill); transition: scale var(--motion-quick) var(--ease-out), border-color var(--motion-quick); }
+.trip-stops .passed .trip-stop::before { border-color: var(--done); }
+.trip-stop:hover::before { scale: 1.35; }
+.trip-stop span,
+.trip-bubble {
+  position: absolute;
+  right: calc(100% + .6rem);
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+  font-size: var(--font-1);
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: .4rem 0;
+  transition: opacity var(--motion-quick), translate var(--motion-quick) var(--ease-out);
+}
+.night :is(.trip-stop span, .trip-bubble) { background: #ffd3e4; color: #4a0a2c; }
+.trip-stop:is(:hover, :focus-visible) span { opacity: 1; translate: 0; }
+
+.trip-truck { position: absolute; z-index: 2; left: 50%; top: calc(var(--progress) * 100%); translate: -50% -50%; pointer-events: none; }
+/* El dibujo mira hacia abajo; al subir se da vuelta, así siempre apunta hacia donde avanza. */
+.trip-truck svg { display: block; width: 1.8rem; height: 2.7rem; overflow: visible; filter: drop-shadow(0 0 4px rgb(60 6 34 / .35)); transition: rotate .35s var(--ease-out); }
+.back .trip-truck svg { rotate: 180deg; }
+.truck-box { fill: var(--truck-box); }
+.truck-ridge { stroke: var(--truck-glass); stroke-width: 2; stroke-linecap: round; opacity: .55; }
+.truck-link,
+.truck-tyre { fill: #24060f; }
+.truck-mirror { fill: none; stroke: #24060f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.truck-cab { fill: var(--truck-cab); }
+.truck-glass { fill: var(--truck-glass); }
+.truck-lamp { fill: #ffd166; }
+/* Al avanzar, el camión traquetea. */
+.moving .trip-truck svg { animation: truck-rumble .2s linear infinite; }
+.trip-lights { fill: #ffd166; opacity: 0; }
+.hazard .trip-lights { animation: truck-blink .8s steps(1) infinite; }
+
+/* El globo acompaña al camión y nombra la sección a la que llega. */
+.trip-bubble { z-index: 3; top: calc(var(--progress) * 100%); translate: .4rem -50%; }
+.talking .trip-bubble { opacity: 1; translate: 0 -50%; }
+
+.trip-house { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--rail-line); color: var(--done); transition: background-color var(--motion-enter), color var(--motion-enter); }
+.trip-house svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.arrived .trip-house { background: var(--done); color: var(--stop-fill); animation: house-pop .7s var(--ease-out); }
+
+@keyframes truck-rumble { 50% { translate: 1.5px 0; } }
+@keyframes truck-bounce { 50% { translate: 0 1.5px; } }
+@keyframes truck-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes house-pop { 40% { scale: 1.35; } 70% { scale: .92; } }
+
+/* Con lugar al costado, la historia deja libre la franja del camino. */
+@media (min-width: 761px) {
+  #vista-general .hero,
+  #vista-general .story-block:not(.nines),
+  #vista-general .nines-step { padding-inline: max(4.5rem, calc((100% - var(--max-story)) / 2)); }
+}
+
+/* Pantallas angostas: el camino va arriba, en horizontal, y el camión mira hacia donde va. */
+@media (max-width: 760px) {
+  .trip { flex-direction: row; top: .4rem; bottom: auto; inset-inline: .6rem; width: auto; height: 2.5rem; padding: 0 .3rem 0 1.75rem; }
+  /* Al saltar a una sección, su título no queda debajo del camino. */
+  #vista-general .story-block { scroll-margin-block-start: 2.25rem; }
+  body:is(.gate-closed, .on-cover) .trip,
+  body:has(#vista-general[hidden]) .trip { translate: 0 -150%; }
+  .trip-road { height: 100%; margin: 0 1.75rem 0 0; }
+  .trip-road::before,
+  .trip-road::after { left: 0; top: calc(50% - 2px); height: 4px; }
+  .trip-road::before { width: 100%; background: repeating-linear-gradient(90deg, var(--road) 0 7px, transparent 7px 13px); }
+  .trip-road::after { width: calc(var(--progress) * 100%); }
+  .trip-stops li { left: calc(var(--at, 0) * 100%); top: 50%; }
+  .trip-stop span { display: none; }
+  .trip-truck { left: calc(var(--progress) * 100%); top: 50%; }
+  /* En horizontal apunta a la derecha al avanzar y a la izquierda al volver. */
+  .trip-truck svg { width: 1.45rem; height: 2.175rem; rotate: -90deg; }
+  .back .trip-truck svg { rotate: 90deg; }
+  .moving .trip-truck svg { animation-name: truck-bounce; }
+  .trip-house { width: 1.9rem; height: 1.9rem; }
+  .trip-bubble { top: calc(100% + .6rem); right: 0; translate: 0 -.4rem; }
+  .talking .trip-bubble { translate: 0; }
+}

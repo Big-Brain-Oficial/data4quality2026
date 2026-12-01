@@ -87,38 +87,48 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 @keyframes developers-backdrop-enter { from { opacity: 0; } }
 @keyframes developers-backdrop-exit { to { opacity: 0; } }
 
-.developer-list {
-  margin: 0;
-  padding: .35rem 1.2rem .7rem;
-  list-style: none;
-}
+/* Ventana «Más»: encabezado rosa y una fila por integrante. */
+#developers-dialog { width: min(32rem, calc(100% - 1.5rem)); border: 0; border-radius: 1.75rem; background: linear-gradient(#fdeaf2, #f6cfe0); box-shadow: 0 30px 80px rgb(30 3 17 / .5); }
+#developers-dialog::backdrop { background: rgb(46 6 26 / .62); backdrop-filter: blur(6px); }
 
-.developer-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .35rem 1rem;
-  padding: .65rem 0;
-}
+#developers-dialog .dialog-header { position: sticky; top: 0; z-index: 1; align-items: flex-start; padding: 1.35rem 1.35rem 1.2rem 1.6rem; border: 0; background: linear-gradient(135deg, #9d1756, #460828); color: #fff0f6; --focus-ring: #ffe0ec; }
+#developers-dialog .dialog-header .kicker { color: #ffc4dc; }
+#developers-dialog .dialog-header h2 { margin-block-start: .15rem; font-size: 1.6rem; letter-spacing: -.02em; }
+.developers-close { display: grid; place-items: center; width: var(--target-min); height: var(--target-min); padding: 0 0 .2rem; border: 1px solid rgb(255 214 230 / .4); border-radius: 50%; background: rgb(255 214 230 / .14); color: inherit; font-size: 1.7rem; line-height: 1; transition: rotate var(--motion-enter) var(--ease-out), background-color var(--motion-quick); }
+.developers-close:hover { background: rgb(255 214 230 / .3); rotate: 90deg; }
 
-.developer-list li + li { border-top: 1px solid var(--color-line); }
+.developer-list { display: grid; gap: .2rem; margin: 0; padding: .9rem .9rem 1.1rem; list-style: none; }
+.developer-list li { display: flex; align-items: center; gap: .85rem; padding: .45rem .55rem; border-radius: 999px; transition: background-color var(--motion-quick), translate var(--motion-quick) var(--ease-out); }
+.developer-list li:hover { background: rgb(140 15 75 / .09); translate: .25rem 0; }
+.developer-list strong { flex: 1; min-width: 0; line-height: 1.3; }
+.developer-avatar { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: linear-gradient(135deg, #c22a72, #5a0b33); color: #fff0f6; font-size: .9rem; font-weight: var(--weight-bold); letter-spacing: .03em; }
+
+/* Las filas entran de a una al abrir. */
+#developers-dialog[open] li { animation: item-slide .45s var(--ease-out) backwards; }
+#developers-dialog[open] li:nth-child(2) { animation-delay: 50ms; }
+#developers-dialog[open] li:nth-child(3) { animation-delay: 100ms; }
+#developers-dialog[open] li:nth-child(4) { animation-delay: 150ms; }
+#developers-dialog[open] li:nth-child(5) { animation-delay: 200ms; }
+#developers-dialog[open] li:nth-child(n + 6) { animation-delay: 250ms; }
 
 .developer-icons { position: absolute; }
-.developer-links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.developer-links { display: flex; gap: .4rem; }
 
 .developer-links a {
   display: grid;
   place-items: center;
   min-width: var(--target-min);
   min-height: var(--target-min);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  color: var(--color-ink);
+  border: 1px solid rgb(140 15 75 / .28);
+  border-radius: 50%;
+  background: rgb(140 15 75 / .06);
+  color: #2b0a1b;
+  transition: translate var(--motion-quick) var(--ease-out), background-color var(--motion-quick), color var(--motion-quick), border-color var(--motion-quick);
 }
 
-.developer-links a[href^="https://www.linkedin.com/"] { color: #0a66c2; }
-.developer-links a:hover { background: var(--color-hover); }
+.developer-links a[href^="https://www.linkedin.com/"] { color: #0a5aad; }
+.developer-links a:hover { border-color: transparent; background: #24060f; color: #fff0f6; translate: 0 -3px; }
+.developer-links a[href^="https://www.linkedin.com/"]:hover { background: #0a66c2; color: #fff; }
 .developer-links svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 
 .dock-world {
@@ -223,17 +233,14 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 .story-block summary { padding-block: .7rem; cursor: pointer; font-weight: 650; line-height: 1.5; }
 .story-block details p { margin-block: 1rem; }
 .story-block details summary + p { margin-block-start: .3rem; }
-.story-ending { padding: clamp(var(--space-5), 3vw, var(--space-8)); background: var(--gradient-inverse); border-radius: var(--radius-panel); color: var(--color-on-inverse); --focus-ring: var(--color-focus-inverse); }
-.story-ending .kicker { color: var(--color-accent-soft); }
-.story-ending .story-takeaway { color: var(--color-accent-soft); }
-.story-ending .source, .story-ending .source a { color: var(--color-muted-inverse); }
 .story-block .trend-plot { height: 300px; }
 .highlight-number { color: var(--color-success); }
-.reveal-visible:is(.story-block),
-.reveal-visible .phone-stage {
-  animation: story-arrive var(--motion-enter) var(--ease-out) both;
-}
-.reveal-visible .phone-stage { animation-delay: 70ms; }
+/* Cada elemento aparece al llegar scrolleando (la clase la pone story.js). */
+.reveal { opacity: 0; transform: translateY(2rem); transition: opacity .7s ease, transform .7s var(--ease-out); }
+.reveal.reveal-visible { opacity: 1; transform: none; }
+.reveal:nth-child(2) { transition-delay: 80ms; }
+.reveal:nth-child(3) { transition-delay: 160ms; }
+.reveal:nth-child(n + 4) { transition-delay: 220ms; }
 .bars .fill { transform-origin: var(--bar-origin, left); animation: bar-arrive var(--motion-enter) var(--ease-out); }
 .story-block details[open] > :not(summary) { animation: status-arrive var(--motion-enter) var(--ease-out); }
 
@@ -242,14 +249,6 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 }
 .marker::before { transition: width var(--motion-quick), height var(--motion-quick), background-color var(--motion-quick), box-shadow var(--motion-quick); }
 
-#situacion-mundial .page-heading {
-  padding: clamp(var(--space-4), 3vw, var(--space-8));
-  border-radius: var(--radius-hero);
-  background: var(--gradient-inverse);
-  color: var(--color-on-inverse);
-  --focus-ring: var(--color-focus-inverse);
-}
-#situacion-mundial .page-heading .kicker { color: var(--color-accent-soft); }
 
 .chart { container: trend-chart / inline-size; min-width: 0; }
 .chart .trend-year-control { display: none; }
@@ -258,7 +257,6 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
   .chart .trend-year-control { display: grid; gap: var(--space-1); margin-block-end: var(--space-2); font-weight: var(--weight-semibold); }
 }
 @keyframes status-arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
-@keyframes story-arrive { from { opacity: .55; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes bar-arrive { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 @media (max-width: 540px) {
@@ -267,7 +265,7 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 
 /* Cierre: las tres cosas que tiene que cumplir un sistema. */
 .ending-list { display: grid; gap: var(--space-2); margin: 0; padding-inline-start: 1.4rem; line-height: 1.55; }
-.ending-list strong { color: var(--color-accent-soft); }
+.ending-list strong { color: var(--color-brand); }
 
 /* Totales y barras por entidad. */
 .uk-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4); margin-block: var(--space-8); color: var(--color-brand); font-variant-numeric: tabular-nums; }
@@ -280,8 +278,6 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 .uk-row .track { height: 12px; }
 .uk-method { margin: 0; padding-inline-start: 1.4rem; line-height: 1.55; }
 .uk-method li { margin-block: var(--space-2); }
-
-#nombre details { border-block-color: var(--color-control-line); }
 
 /* En pantallas angostas la cadena baja en columna y las flechas apuntan hacia abajo. */
 @media (max-width: 760px) {
@@ -313,15 +309,178 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 .notice-list li { margin-block: var(--space-3); }
 .notice-list .small { display: block; }
 
-/* A quiet, readable case card beneath the rotating globe. */
-.map-case { min-height: 5rem; align-content: center; gap: .5rem; padding: 1rem; border-color: color-mix(in srgb, var(--color-accent-soft) 48%, var(--color-inverse-raised)); background: linear-gradient(135deg, var(--color-inverse-raised), var(--color-inverse)); }
-.map-case.has-details { min-height: 250px; align-content: start; }
-.map-case .case-country { color: var(--color-accent-soft); font-size: 1.45rem; font-weight: 750; letter-spacing: -.025em; }
-.map-case .case-meta { font-size: .875rem; }
-.map-case h3 { font-size: 1.1rem; line-height: 1.35; }
-.map-case p { font-size: 1rem; line-height: 1.5; }
-.map-case a { margin-top: .3rem; font-size: .9rem; }
-@media (max-width: 440px) {
-  .map-case { margin-inline: .7rem; padding: .85rem; }
-  .map-case.has-details { min-height: 280px; }
+/* Recorrido continuo: sin tarjetas, a todo el ancho y cada vez más oscuro. */
+body:not(.gate-closed) { padding-block-end: 0; }
+body:not(.gate-closed) main { max-width: none; padding: 0; }
+body:not(.gate-closed) .story-flow { max-width: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 0; }
+
+/* Un solo degradé por vista, del rosa claro a un rosa muy oscuro. «--turn» es la altura donde
+   empieza el primer tramo con texto claro (la calcula story.js). */
+body:not(.gate-closed) :is(#vista-general, #situacion-mundial) {
+  --turn: 72%;
+  background: linear-gradient(
+    #fff5f8,
+    #fce4ed calc(var(--turn) * .3),
+    #f6c6da calc(var(--turn) * .55),
+    #eaa3c2 calc(var(--turn) * .78),
+    #cb5f94 calc(var(--turn) - 3rem),
+    #b64580 calc(var(--turn) + 3rem),
+    #8f1c57 calc(var(--turn) + (100% - var(--turn)) * .35),
+    #680f3d calc(var(--turn) + (100% - var(--turn)) * .7),
+    #460828);
 }
+
+/* Paleta: tinta, líneas y controles rosados que acompañan el fondo. Nada de blanco puro. */
+:is(#vista-general, #situacion-mundial) {
+  --color-ink: #2b0a1b;
+  --color-muted: #5c2e45;
+  --color-line: rgb(110 20 62 / .2);
+  --color-control-line: #8f4f6c;
+  --color-surface: #fce6ef;
+  --color-on-brand: #fff0f6;
+  --chip-bg: rgb(140 15 75 / .08);
+  --chip-hover: rgb(140 15 75 / .16);
+  --chip-line: rgb(140 15 75 / .3);
+  --data-track: rgb(110 20 62 / .13);
+  --data-teal: #2a5a9a;
+  --data-violet: #6a2f9e;
+  --data-amber: #a3432f;
+  color: var(--color-ink);
+}
+
+/* El celular simula la app del banco y conserva sus colores. */
+#vista-general .phone {
+  --color-ink: #281323;
+  --color-muted: #674455;
+  --color-line: #ead2dc;
+  --color-surface: #fff;
+  --color-on-brand: #fff;
+}
+
+/* A medida que el rosa sube de tono, los acentos se oscurecen para que se lean. */
+#y-aca, #escala { --color-brand: #6d0c39; --color-muted: #47162e; }
+#disponibilidad { --color-brand: #560a2f; --color-muted: var(--color-ink); }
+
+/* Sobre el rosa fuerte, todo pasa a claro. */
+:is(#vista-general, #situacion-mundial) .on-dark {
+  --color-ink: #fff3f8;
+  --color-muted: #ffe0ec;
+  --color-brand: #ffd3e4;
+  --color-line: rgb(255 214 230 / .3);
+  --color-surface: #7a1a4d;
+  --chip-bg: rgb(255 214 230 / .12);
+  --chip-hover: rgb(255 214 230 / .22);
+  --chip-line: rgb(255 214 230 / .36);
+  --focus-ring: #ffe0ec;
+  color: var(--color-ink);
+}
+
+#vista-general .story-block {
+  gap: 1.1rem;
+  padding-block: clamp(1.75rem, 5svh, 3rem);
+  padding-inline: max(var(--space-4), calc((100% - var(--max-story)) / 2));
+}
+
+/* El final deja lugar al menú inferior sin cortar el color. */
+#vista-general #nombre { padding-block-end: calc(var(--bottom-bar-height) + 2rem); }
+
+#vista-general .panel { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+#vista-general .impact-value { padding: 0; border: 0; background: none; color: var(--color-brand); }
+#vista-general .highlight-number { color: var(--color-brand); }
+
+/* Controles: un velo del mismo rosa del fondo, con borde fino. */
+:is(#vista-general, #situacion-mundial) :where(.button, .segment button, .legend-toggle, select) { border: 1px solid var(--chip-line); background-color: var(--chip-bg); color: var(--color-ink); }
+:is(#vista-general, #situacion-mundial) :where(.button, .segment button, .legend-toggle, select):hover { border-color: var(--color-brand); background-color: var(--chip-hover); }
+:is(#vista-general, #situacion-mundial) .segment { gap: .4rem; padding: 0; border: 0; background: none; }
+:is(#vista-general, #situacion-mundial) :is(.button, .segment button, .legend-toggle) { border-radius: 999px; padding-inline: 1rem; }
+#vista-general .segment button[aria-pressed="true"] { border-color: transparent; background-color: var(--data-primary); color: #fff0f6; box-shadow: 0 4px 12px rgb(110 20 62 / .25); }
+#vista-general .legend-toggle[aria-pressed="false"] { border-style: dashed; background-color: transparent; color: var(--color-muted); }
+#vista-general :is(.segment button, .legend-toggle):hover { transform: translateY(-2px); }
+#vista-general :is(.segment button, .legend-toggle):active { transform: scale(.95); }
+
+/* Cada sección se presenta con una etiqueta y un punto que late. */
+:is(#vista-general, #situacion-mundial) :is(.story-block, .nines-step, .page-heading) > .kicker,
+#vista-general .case-panel .kicker { display: inline-flex; align-items: center; gap: .5rem; justify-self: start; padding: .3rem .85rem .3rem .7rem; border: 1px solid var(--chip-line); border-radius: 999px; background: var(--chip-bg); line-height: 1.4; }
+:is(#vista-general, #situacion-mundial) :is(.story-block, .nines-step, .page-heading) > .kicker::before,
+#vista-general .case-panel .kicker::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; animation: kicker-beat 1.8s ease-out infinite; }
+@keyframes kicker-beat { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 .45rem transparent; } }
+
+/* Desplegables: un botón con un «+» que gira, en vez del triángulo entre dos líneas. */
+#vista-general .story-block details { border: 0; }
+#vista-general .story-block summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: var(--target-min);
+  padding: .4rem 1.2rem .4rem .45rem;
+  border: 1px solid var(--chip-line);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--color-ink);
+  list-style: none;
+  transition: background-color var(--motion-quick), border-color var(--motion-quick), translate var(--motion-quick) var(--ease-out), box-shadow var(--motion-quick);
+}
+#vista-general .story-block details summary + * { margin-block-start: .9rem; }
+#vista-general summary::-webkit-details-marker { display: none; }
+#vista-general summary::before { content: "+"; display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; padding-block-end: .15rem; border-radius: 50%; background: var(--data-primary); color: #fff0f6; font-size: 1.4rem; font-weight: var(--weight-regular); line-height: 1; transition: rotate .35s var(--ease-out); }
+#vista-general details[open] > summary::before { rotate: 135deg; }
+#vista-general .story-block summary:hover { border-color: var(--color-brand); background: var(--chip-hover); translate: 0 -2px; box-shadow: 0 8px 18px rgb(80 10 45 / .18); }
+
+/* Descargar: botón redondo con una flecha que baja al pasar por encima. */
+#vista-general #download-evidence { gap: .65rem; padding: .45rem 1.3rem .45rem .5rem; }
+#download-evidence::before { content: "↓"; display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--data-primary); color: #fff0f6; transition: translate var(--motion-quick) var(--ease-out); }
+#download-evidence:hover { translate: 0 -2px; }
+#download-evidence:hover::before { translate: 0 3px; }
+/* En el tramo oscuro, los círculos de los botones son rosa claro. */
+#vista-general .on-dark :is(summary, #download-evidence)::before { background: #ffd3e4; color: #5a0b33; }
+
+/* Botones que avanzan la historia: un brillo los cruza cada tanto. */
+.story-flow .gate-button { position: relative; overflow: hidden; }
+.story-flow .gate-button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .35) 50%, transparent 65%); translate: -110% 0; animation: gate-shine 3.6s ease-in-out 2s infinite; pointer-events: none; }
+@keyframes gate-shine { 0% { translate: -110% 0; } 35%, 100% { translate: 110% 0; } }
+
+/* Las barras crecen, el gráfico se dibuja y los avisos caen cuando se llega a ellos. */
+.reveal:not(.reveal-visible) .bars .fill { animation-play-state: paused; }
+#vista-general .uk-row .fill { animation: bar-arrive .9s var(--ease-out) backwards; }
+.uk-row:nth-child(2) .fill { animation-delay: 70ms; }
+.uk-row:nth-child(3) .fill { animation-delay: 140ms; }
+.uk-row:nth-child(4) .fill { animation-delay: 210ms; }
+.uk-row:nth-child(5) .fill { animation-delay: 280ms; }
+.uk-row:nth-child(n + 6) .fill { animation-delay: 350ms; }
+.uk-row { transition: translate var(--motion-quick) var(--ease-out); }
+.uk-row:hover { translate: .4rem 0; }
+
+.reveal .trend-plot canvas { clip-path: inset(0); transition: clip-path 1.8s ease-in-out .25s; }
+.reveal:not(.reveal-visible) .trend-plot canvas { clip-path: inset(0 100% 0 0); }
+
+.reveal:not(.reveal-visible) .notice-cell { opacity: 0; }
+.reveal-visible .notice-cell { animation: cell-drop .5s var(--ease-out) calc(var(--column, 0) * 35ms) backwards; }
+.notice-cell { transition: translate var(--motion-quick) var(--ease-out), box-shadow var(--motion-quick); }
+.notice-cell:hover { translate: 0 -4px; box-shadow: 0 8px 14px rgb(57 23 45 / .28); }
+@keyframes cell-drop { from { opacity: 0; translate: 0 -2rem; } }
+
+/* Cierre: las tres condiciones entran numeradas, una detrás de otra. */
+#vista-general .ending-list { gap: var(--space-3); padding: 0; list-style: none; counter-reset: condition; }
+.ending-list li { position: relative; min-height: 2.25rem; padding-block: .35rem; padding-inline-start: 3rem; counter-increment: condition; }
+.ending-list li::before { content: counter(condition); position: absolute; top: .2rem; left: 0; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1px solid var(--chip-line); border-radius: 50%; background: var(--chip-bg); color: var(--color-ink); font-weight: var(--weight-bold); }
+.ending-list.reveal-visible li { animation: item-slide .6s var(--ease-out) backwards; }
+.ending-list.reveal-visible li:nth-child(2) { animation-delay: .18s; }
+.ending-list.reveal-visible li:nth-child(3) { animation-delay: .36s; }
+@keyframes item-slide { from { opacity: 0; translate: -2rem 0; } }
+
+/* «Un saldo es una promesa»: se subraya al aparecer. */
+#nombre .story-takeaway { justify-self: start; padding-inline: .15rem; background: linear-gradient(rgb(255 209 102 / .4), rgb(255 209 102 / .4)) no-repeat 0 88% / 100% .45em; font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem); color: var(--color-ink); text-align: start; }
+#nombre .story-takeaway.reveal { transition: opacity .7s ease, transform .7s var(--ease-out), background-size 1s var(--ease-out) .5s; }
+#nombre .story-takeaway.reveal:not(.reveal-visible) { background-size: 0 .45em; }
+
+/* Menú inferior: rosa suave, y rosa vino cuando abajo queda el fondo oscuro (clase «night», viaje.js). */
+.bottom-bar { --dock-bg: #fbe0eb; background: var(--dock-bg); border-block-start-color: rgb(140 15 75 / .2); box-shadow: 0 -5px 22px rgb(80 10 45 / .1); }
+.dock-orb { border-color: var(--dock-bg); }
+#show-developers:hover { background: rgb(140 15 75 / .1); }
+body.night .bottom-bar { --dock-bg: #4a0a2c; border-block-start-color: rgb(255 214 230 / .2); }
+body.night :is(.dock-item, .dock-world) { color: #ffd3e4; }
+body.night .dock-item:disabled { color: rgb(255 214 230 / .6); }
+body.night .dock-orb { background: #c22a72; color: #fff0f6; }
+
+/* La ventana «Más» usa los mismos tonos. */
+#developers-dialog { --color-surface: #fbe3ed; --color-hover: #f6d0e0; --color-line: rgb(140 15 75 / .2); }

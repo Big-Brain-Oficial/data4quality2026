@@ -1,0 +1,79 @@
+/* Disponibilidad: una pantalla por nivel, sobre el mismo degradé que el resto de la historia. */
+
+#vista-general .nines { display: block; padding: 0; }
+
+/* Separador de entrada: se traza al llegar y el punto queda latiendo. Los bordes se desvanecen. */
+.divider { height: 4rem; color: rgb(110 15 62 / .55); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.divider svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.divider circle { fill: #bd1250; stroke: none; transform-box: fill-box; transform-origin: center; }
+.divider.draw svg { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s var(--ease-out); }
+.divider.draw.reveal-visible svg { clip-path: inset(0); }
+.divider.draw.reveal-visible circle { animation: dot-beat 1.8s ease-in-out 1.6s infinite; }
+@keyframes dot-beat { 50% { scale: 1.5; } }
+
+.nines-step {
+  --up: rgb(140 15 75 / .16);
+  --down: #a50d45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(.6rem, 1.8svh, 1.1rem);
+  padding: clamp(1.75rem, 5svh, 3rem) max(var(--space-4), calc((100% - 46rem) / 2));
+  text-align: center;
+}
+/* Sobre rosa fuerte el rojo no se distingue: las caídas pasan a amarillo. */
+.nines-step.on-dark { --up: rgb(255 255 255 / .24); --down: #ffd166; }
+
+.nines-step p { text-align: center; hyphens: manual; }
+.nines-step h2 { display: grid; justify-items: center; font-size: clamp(1.4rem, 1rem + 1.8vw, 2.4rem); font-weight: var(--weight-semibold); line-height: 1.3; }
+
+.nines-lead { font-size: clamp(1.4rem, 1rem + 1.8vw, 2.4rem); font-weight: var(--weight-semibold); line-height: 1.35; text-wrap: balance; }
+/* En línea (no «inline-block») para que la coma no quede sola en el renglón siguiente. */
+.nines-lead b { padding: .02em .4em; border-radius: 999px; background: var(--color-ink); color: #fff0f6; font-variant-numeric: tabular-nums; }
+.on-dark .nines-lead b { background: #ffd3e4; color: #5a0b33; }
+
+.nines-big {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: .35em;
+  min-height: 1.05em;
+  font-size: clamp(3rem, min(12vw, 14svh), 8.5rem);
+  font-weight: 850;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.nines-big > span[aria-hidden] { display: contents; }
+.nines-big small { margin-inline-start: .08em; font-size: .36em; font-weight: var(--weight-bold); letter-spacing: 0; }
+
+.nines-step .nines-note { font-size: clamp(1.1rem, .9rem + .8vw, 1.6rem); line-height: 1.4; text-wrap: balance; }
+
+.nines-year, .nines-day { width: 100%; margin-block-start: var(--space-3); }
+
+.nines-grid { display: grid; grid-template-columns: repeat(37, minmax(0, 1fr)); gap: 3px; }
+.nines-grid span { aspect-ratio: 1; border-radius: 3px; background: var(--up); }
+.nines-grid span.down {
+  background: linear-gradient(90deg, var(--down) max(2px, calc(var(--fill) * 100%)), var(--up) 0);
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--down) 45%, transparent);
+}
+
+.nines-step .nines-caption { margin-block-start: .6rem; color: var(--color-muted); font-size: var(--font-1); }
+
+.nines-bar { position: relative; height: clamp(4rem, 14svh, 7.5rem); overflow: hidden; border-radius: .8rem; background: var(--up); }
+/* Una marca por hora. */
+.nines-bar::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 24 - 1px), var(--color-line) 0 calc(100% / 24)); }
+/* Al menos 3 px, para que unos pocos minutos no desaparezcan. */
+.nines-bar span { display: block; width: max(3px, calc(var(--amount, 0) * 100%)); height: 100%; background: var(--down); box-shadow: 0 0 18px 2px color-mix(in srgb, var(--down) 45%, transparent); }
+.nines-step .nines-scale { display: flex; justify-content: space-between; margin-block-start: .35rem; color: var(--color-muted); font-size: var(--font-1); font-variant-numeric: tabular-nums; }
+
+.nines-hint { color: var(--color-brand); font-size: 2rem; animation: nines-nudge 1.4s ease-in-out infinite; }
+.nines-step .source { margin-block-start: var(--space-4); }
+
+@keyframes nines-nudge { 50% { translate: 0 6px; } }
+
+@media (max-width: 600px) {
+  .nines-grid { grid-template-columns: repeat(21, minmax(0, 1fr)); gap: 2px; }
+  .nines-grid span { border-radius: 2px; }
+}
