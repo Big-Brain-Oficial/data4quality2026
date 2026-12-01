@@ -673,9 +673,9 @@
     .marker span {
       display: none;
       position: absolute;
-      bottom: 30px;
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(var(--label-x, -50%), var(--label-y, calc(-100% - 18px)));
       padding: .26rem .46rem;
       border: 1px solid var(--color-muted-inverse);
       border-radius: 7px;
@@ -2441,6 +2441,8 @@
       label.setAttribute("aria-hidden", "true");
       item.setAttribute("aria-label", `Ver casos de ${country.name}`);
       item.append(label);
+      item.addEventListener("pointerenter", scheduleGlobe);
+      item.addEventListener("focus", scheduleGlobe);
       item.addEventListener("click", (event) => {
         const chosen = nearestMarker(event, code);
         countryFilter.value = chosen;
@@ -2469,6 +2471,19 @@
       return nearest;
     }
 
+    function positionMarkerLabel(item, x, y) {
+      const label = item.firstElementChild;
+      const inset = 4;
+      const gap = 18;
+      const width = label.offsetWidth;
+      const height = label.offsetHeight;
+      const left = Math.min(Math.max(x - width / 2, inset), globeStage.clientWidth - width - inset);
+      const above = y - height - gap;
+      const top = above >= inset ? above : y + gap;
+      label.style.setProperty("--label-x", `${left - x}px`);
+      label.style.setProperty("--label-y", `${top - y}px`);
+    }
+
     function paintGlobe() {
       globeFrame = 0;
       const project = drawPlanet(byId("main-globe"), position.longitude, position.latitude);
@@ -2486,6 +2501,9 @@
         item.style.left = `${x}px`;
         item.style.top = `${y}px`;
         press(item, (countryFilter.value || selectedCase?.country) === code);
+      }
+      for (const { item, x, y } of visible) {
+        if (item.matches(":hover, :focus-visible")) positionMarkerLabel(item, x, y);
       }
     }
 
