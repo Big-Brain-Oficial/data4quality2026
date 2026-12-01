@@ -48,7 +48,8 @@
   }
 
   function canRun() {
-    return !reducedMotion.matches && !view.hidden && !document.hidden && (cardVisible || globeVisible);
+    // Con la ventana «Más» abierta el globo queda tapado: no hace falta seguir dibujándolo.
+    return !reducedMotion.matches && !view.hidden && !document.hidden && !developersDialog.open && (cardVisible || globeVisible);
   }
 
   function reading() {
@@ -93,6 +94,7 @@
   }
   window.addEventListener("hashchange", sync);
   document.addEventListener("visibilitychange", sync);
+  developersDialog.addEventListener("close", sync);
   reducedMotion.addEventListener("change", () => {
     mapCase.setAttribute("aria-live", showCaseDetails || reducedMotion.matches ? "polite" : "off");
     if (reducedMotion.matches) mapCase.getAnimations().forEach(animation => animation.cancel());

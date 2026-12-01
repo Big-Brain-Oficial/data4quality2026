@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Data4Quality | Pagos digitales y disponibilidad</title>
   <!-- Al cambiar un CSS o JS, subir el número de ?v= para que el navegador no use la copia en caché. -->
-  <link rel="stylesheet" href="brand.css?v=13">
+  <link rel="stylesheet" href="brand.css?v=14">
   <style>
     *,
     *::before,
@@ -979,12 +979,12 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="story.css?v=13">
-  <link rel="stylesheet" href="checkout.css?v=13">
-  <link rel="stylesheet" href="disponibilidad.css?v=13">
-  <link rel="stylesheet" href="viaje.css?v=13">
-  <link rel="stylesheet" href="casos.css?v=13">
-  <link rel="stylesheet" href="celular.css?v=13">
+  <link rel="stylesheet" href="story.css?v=14">
+  <link rel="stylesheet" href="checkout.css?v=14">
+  <link rel="stylesheet" href="disponibilidad.css?v=14">
+  <link rel="stylesheet" href="viaje.css?v=14">
+  <link rel="stylesheet" href="casos.css?v=14">
+  <link rel="stylesheet" href="celular.css?v=14">
 </head>
 
 <body>
@@ -1516,21 +1516,41 @@
         <!-- Camión de mudanza visto desde arriba, mirando hacia abajo: ruedas a los dos lados,
              caja, cabina con parabrisas, espejos y faros adelante. -->
         <svg viewBox="0 0 36 54">
-          <g class="truck-tyre">
-            <rect x="1" y="5" width="6" height="10" rx="2" /><rect x="29" y="5" width="6" height="10" rx="2" />
-            <rect x="1" y="18" width="6" height="10" rx="2" /><rect x="29" y="18" width="6" height="10" rx="2" />
-            <rect x="2.500" y="35" width="6" height="9" rx="2" /><rect x="27.500" y="35" width="6" height="9" rx="2" />
+          <g class="truck-art">
+            <g class="truck-tyre">
+              <rect x="1" y="5" width="6" height="10" rx="2" /><rect x="29" y="5" width="6" height="10" rx="2" />
+              <rect x="1" y="18" width="6" height="10" rx="2" /><rect x="29" y="18" width="6" height="10" rx="2" />
+              <rect x="2.500" y="35" width="6" height="9" rx="2" /><rect x="27.500" y="35" width="6" height="9" rx="2" />
+            </g>
+            <rect class="truck-link" x="13" y="31" width="10" height="5" />
+            <rect class="truck-box" x="4" y="1" width="28" height="32" rx="3" />
+            <path class="truck-ridge" d="M10 9h16M10 17h16M10 25h16" />
+            <path class="truck-mirror" d="M8 41H1.500v3.500M28 41h6.500v3.500" />
+            <path class="truck-cab" d="M7 37a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v9c0 4.500-5 7-11 7S7 50.500 7 46z" />
+            <path class="truck-glass" d="M10 43c4-1.800 12-1.800 16 0l-1.500 4.500c-3.500 1.400-9.500 1.400-13 0z" />
+            <circle class="truck-lamp" cx="11.500" cy="50" r="1.600" /><circle class="truck-lamp" cx="24.500" cy="50" r="1.600" />
+            <g class="trip-lights">
+              <circle cx="6" cy="3" r="2.600" /><circle cx="30" cy="3" r="2.600" />
+              <circle cx="9" cy="37" r="2.300" /><circle cx="27" cy="37" r="2.300" />
+            </g>
           </g>
-          <rect class="truck-link" x="13" y="31" width="10" height="5" />
-          <rect class="truck-box" x="4" y="1" width="28" height="32" rx="3" />
-          <path class="truck-ridge" d="M10 9h16M10 17h16M10 25h16" />
-          <path class="truck-mirror" d="M8 41H1.500v3.500M28 41h6.500v3.500" />
-          <path class="truck-cab" d="M7 37a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v9c0 4.500-5 7-11 7S7 50.500 7 46z" />
-          <path class="truck-glass" d="M10 43c4-1.800 12-1.800 16 0l-1.500 4.500c-3.500 1.400-9.500 1.400-13 0z" />
-          <circle class="truck-lamp" cx="11.500" cy="50" r="1.600" /><circle class="truck-lamp" cx="24.500" cy="50" r="1.600" />
-          <g class="trip-lights">
-            <circle cx="6" cy="3" r="2.600" /><circle cx="30" cy="3" r="2.600" />
-            <circle cx="9" cy="37" r="2.300" /><circle cx="27" cy="37" r="2.300" />
+          <!-- Easter egg: el deportivo en el que se convierte al scrollear muy rápido (ver viaje.js). -->
+          <g class="sport-art">
+            <path class="sport-wind" d="M9 -3v-9M18 -5v-14M27 -3v-9" />
+            <g class="truck-tyre">
+              <rect x="0.500" y="8" width="8" height="12" rx="3" /><rect x="27.500" y="8" width="8" height="12" rx="3" />
+              <rect x="1.500" y="35" width="7" height="10" rx="3" /><rect x="27.500" y="35" width="7" height="10" rx="3" />
+            </g>
+            <path class="truck-box" d="M8 6h20c3 0 4.500 3 4.500 7v6c0 3-2 4-2 7v5c0 3 1.500 4 1.500 8 0 8-6 14-14 14S4 47 4 39c0-4 1.500-5 1.500-8v-5c0-3-2-4-2-7v-6c0-4 1.500-7 4.500-7z" />
+            <rect class="truck-cab" x="3" y="2" width="30" height="5" rx="2.500" />
+            <path class="sport-stripes" d="M15 9v7M21 9v7M15 41v10M21 41v10" />
+            <path class="truck-cab" d="M11 18h14l1.500 14h-17z" />
+            <path class="truck-glass" d="M9.500 31c5-2 12-2 17 0l-3 7c-3 1.200-8 1.200-11 0z" />
+            <ellipse class="truck-lamp" cx="9.500" cy="45.500" rx="1.700" ry="2.600" /><ellipse class="truck-lamp" cx="26.500" cy="45.500" rx="1.700" ry="2.600" />
+            <g class="trip-lights">
+              <circle cx="5" cy="5" r="2.600" /><circle cx="31" cy="5" r="2.600" />
+              <circle cx="7" cy="40" r="2.300" /><circle cx="29" cy="40" r="2.300" />
+            </g>
           </g>
         </svg>
       </span>
@@ -2512,13 +2532,13 @@
     renderWorld();
     syncView();
   </script>
-  <script src="checkout.js?v=13"></script>
-  <script src="story.js?v=13"></script>
-  <script src="evidencia.js?v=13"></script>
-  <script src="avisos.js?v=13"></script>
-  <script src="disponibilidad.js?v=13"></script>
-  <script src="world-tour.js?v=13"></script>
-  <script src="viaje.js?v=13"></script>
+  <script src="checkout.js?v=14"></script>
+  <script src="story.js?v=14"></script>
+  <script src="evidencia.js?v=14"></script>
+  <script src="avisos.js?v=14"></script>
+  <script src="disponibilidad.js?v=14"></script>
+  <script src="world-tour.js?v=14"></script>
+  <script src="viaje.js?v=14"></script>
 </body>
 
 </html>

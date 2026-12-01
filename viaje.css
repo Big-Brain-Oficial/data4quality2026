@@ -93,6 +93,14 @@ body:has(#vista-general[hidden]) .trip { opacity: 0; visibility: hidden; transla
 .trip-lights { fill: #ffd166; opacity: 0; }
 .hazard .trip-lights { animation: truck-blink .8s steps(1) infinite; }
 
+/* Easter egg: con la clase «sports» (viaje.js) se ve el deportivo en lugar del camión. */
+.sport-art { display: none; transform-origin: 18px 27px; }
+.sports .truck-art { display: none; }
+.sports .sport-art { display: inline; animation: sport-pop .4s var(--ease-out); }
+.sport-stripes { fill: none; stroke: #ffd166; stroke-width: 2.4; stroke-linecap: round; }
+.sport-wind { fill: none; stroke: var(--done); stroke-width: 2.4; stroke-linecap: round; opacity: 0; }
+.sports.moving .sport-wind { opacity: .7; animation: sport-wind .25s linear infinite; }
+
 /* El globo acompaña al camión y nombra la sección a la que llega. */
 .trip-bubble { z-index: 3; top: calc(var(--progress) * 100%); translate: .4rem -50%; }
 .talking .trip-bubble { opacity: 1; translate: 0 -50%; }
@@ -105,6 +113,8 @@ body:has(#vista-general[hidden]) .trip { opacity: 0; visibility: hidden; transla
 @keyframes truck-bounce { 50% { translate: 0 1.5px; } }
 @keyframes truck-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
 @keyframes house-pop { 40% { scale: 1.35; } 70% { scale: .92; } }
+@keyframes sport-pop { from { scale: .4; } 60% { scale: 1.25; } }
+@keyframes sport-wind { 50% { opacity: .25; translate: 0 -3px; } }
 
 /* Con lugar al costado, la historia deja libre la franja del camino. */
 @media (min-width: 761px) {

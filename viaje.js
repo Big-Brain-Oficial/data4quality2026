@@ -19,6 +19,8 @@
     dot.setAttribute("aria-label", `Ir a: ${label}`);
     dot.append(node("span", "", label));
     dot.addEventListener("click", () => {
+      // El viaje hasta la parada lo hace la página sola: no cuenta como scrollear rápido.
+      guided = true;
       section.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
       section.focus({ preventScroll: true });
     });
@@ -33,6 +35,26 @@
   let current = null;
   let restTimer = 0;
   let bubbleTimer = 0;
+
+  // Easter egg: scrolleando muy rápido, para abajo o para arriba, el camión se vuelve un deportivo.
+  const rushWindow = 400; // milisegundos que se miran hacia atrás
+  const calmDelay = 1400; // milisegundos sin apuro para volver a ser camión
+  let moves = [];
+  let sportsTimer = 0;
+  let guided = false;
+
+  // «Muy rápido» es recorrer más de una pantalla en menos de 0,4 segundos.
+  function checkRush(step) {
+    if (guided) return;
+    const now = performance.now();
+    moves = moves.filter(move => now - move.at < rushWindow);
+    // Un salto de golpe (un enlace, la tecla Inicio) no alcanza: cada cuadro suma como mucho un cuarto de pantalla.
+    moves.push({ at: now, distance: Math.min(Math.abs(step), window.innerHeight * .25) });
+    if (moves.reduce((sum, move) => sum + move.distance, 0) < window.innerHeight) return;
+    trip.classList.add("sports");
+    clearTimeout(sportsTimer);
+    sportsTimer = setTimeout(() => trip.classList.remove("sports"), calmDelay);
+  }
 
   function say(text) {
     bubble.textContent = text;
@@ -62,10 +84,14 @@
 
     // El camión mira hacia donde va.
     if (Math.abs(scroll - lastScroll) > 2) {
+      checkRush(scroll - lastScroll);
       trip.classList.toggle("back", scroll < lastScroll);
       trip.classList.add("moving");
       clearTimeout(restTimer);
-      restTimer = setTimeout(() => trip.classList.remove("moving"), 180);
+      restTimer = setTimeout(() => {
+        trip.classList.remove("moving");
+        guided = false;
+      }, 180);
       lastScroll = scroll;
     }
 
@@ -104,6 +130,10 @@
   }
 
   window.addEventListener("scroll", schedule, { passive: true });
+  // Si la persona toma el control durante un viaje guiado, vuelve a contar.
+  for (const type of ["wheel", "touchstart", "keydown"]) {
+    window.addEventListener(type, () => { guided = false; }, { passive: true });
+  }
   window.addEventListener("resize", schedule);
   window.addEventListener("hashchange", schedule);
   for (const view of [storyView, worldView]) new ResizeObserver(schedule).observe(view);

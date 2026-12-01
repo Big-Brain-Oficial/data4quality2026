@@ -89,7 +89,9 @@ body { padding-block-end: calc(var(--bottom-bar-height) + 1rem); }
 
 /* Ventana «Más»: encabezado rosa y una fila por integrante. */
 #developers-dialog { width: min(32rem, calc(100% - 1.5rem)); border: 0; border-radius: 1.75rem; background: linear-gradient(#fdeaf2, #f6cfe0); box-shadow: 0 30px 80px rgb(30 3 17 / .5); }
-#developers-dialog::backdrop { background: rgb(46 6 26 / .62); backdrop-filter: blur(6px); }
+/* Sin «backdrop-filter»: desenfocar toda la pantalla bajaba a unos 15 cuadros por segundo
+   en equipos sin aceleración gráfica. El velo es un poco más oscuro para compensar. */
+#developers-dialog::backdrop { background: rgb(46 6 26 / .74); }
 
 #developers-dialog .dialog-header { position: sticky; top: 0; z-index: 1; align-items: flex-start; padding: 1.35rem 1.35rem 1.2rem 1.6rem; border: 0; background: linear-gradient(135deg, #9d1756, #460828); color: #fff0f6; --focus-ring: #ffe0ec; }
 #developers-dialog .dialog-header .kicker { color: #ffc4dc; }
