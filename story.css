@@ -398,6 +398,10 @@ body:not(.gate-closed) :is(#vista-general, #situacion-mundial) {
 #vista-general :is(.segment button, .legend-toggle):hover { transform: translateY(-2px); }
 #vista-general :is(.segment button, .legend-toggle):active { transform: scale(.95); }
 
+/* Los botones que avanzan la historia son los principales: van en rosa lleno. */
+#vista-general .gate-button { border: 0; background-color: var(--data-primary); color: #fff0f6; }
+#vista-general .gate-button:hover { background-color: var(--color-brand-hover); }
+
 /* Cada sección se presenta con una etiqueta y un punto que late. */
 :is(#vista-general, #situacion-mundial) :is(.story-block, .nines-step, .page-heading) > .kicker,
 #vista-general .case-panel .kicker { display: inline-flex; align-items: center; gap: .5rem; justify-self: start; padding: .3rem .85rem .3rem .7rem; border: 1px solid var(--chip-line); border-radius: 999px; background: var(--chip-bg); line-height: 1.4; }

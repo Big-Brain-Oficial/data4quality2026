@@ -10,7 +10,9 @@ body:not(.gate-closed) #situacion-mundial { background: linear-gradient(#fff5f8,
   padding: clamp(1.75rem, 6svh, 3.5rem) var(--space-4) clamp(2rem, 6svh, 3.5rem);
   text-align: center;
 }
-#situacion-mundial .page-heading .kicker { justify-self: center; }
+/* En bloque: como la etiqueta tiene varios pedazos de texto, «flex» los separaba en columnas. */
+#situacion-mundial .page-heading > .kicker { display: block; justify-self: center; max-width: 100%; text-align: center; }
+#situacion-mundial .page-heading > .kicker::before { display: inline-block; margin-inline-end: .5rem; vertical-align: .05em; }
 #situacion-mundial .page-heading h1 { font-size: clamp(var(--font-5), 3.4vw, var(--font-7)); line-height: 1.2; }
 
 #situacion-mundial .world-layout {
