@@ -995,6 +995,9 @@
     #vista-general,
     #trip { pointer-events: none; }
 
+    /* La excepción: Reintentar, que se puede tocar cuando el pago falla. */
+    #retry-payment { pointer-events: auto; }
+
     body[data-cover]:has(#situacion-mundial[hidden]) :is(.bottom-bar, .trip) {
       visibility: hidden;
     }
@@ -1002,7 +1005,8 @@
     .presentation-frame {
       display: grid;
       grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-      align-items: start;
+      /* Centrada en vertical; si no entra, arranca desde arriba. */
+      align-items: safe center;
       height: 100svh;
       padding-block-end: var(--bottom-bar-height);
       overflow: clip;
@@ -1015,7 +1019,6 @@
     }
 
     .presentation-frame :focus { outline: none; }
-    .nines .presentation-frame { align-items: safe center; }
     .presentation-frame:has(> .hero) { padding: 0; }
 
     #vista-general .hero {
@@ -1026,7 +1029,6 @@
 
     .phone[data-state="off"] .phone-screen { background: #000; }
     .phone[data-state="off"] :is(.phone-status, .phone-homebar) { visibility: hidden; }
-    .hero:not(:has(.phone[data-state="failed"])) #open-story { visibility: hidden; animation: none; }
 
     #vista-general #nombre { padding-block-end: clamp(1.75rem, 5svh, 3rem); }
     #vista-general :is(#no-fue-un-dia, #y-aca, #escala) {
@@ -1039,9 +1041,12 @@
     .uk-row { gap: .2rem; padding-block: .1rem; }
     .notice-panel { gap: .65rem; }
     .notice-scroll { position: relative; }
-    .notice-scroll + p::after { content: none; }
     .notice-cell { min-height: clamp(1.65rem, 4.8svh, var(--target-min)); }
-    .notice-detail { min-height: 9rem; }
+    .notice-detail { min-height: 4rem; }
+
+    /* En pantalla quedan solo los datos que se cuentan en voz alta. */
+    #uk-bars .small,
+    #aviso-detail :is(a, span:nth-of-type(2), strong + span:last-child) { display: none; }
 
     @media (min-width: 360px) {
       #uk-bars {
@@ -1052,13 +1057,54 @@
       }
     }
 
+    /* Al proyectar, esas dos pantallas usan más ancho y letra más grande. */
     @media (min-width: 761px) {
       .notice-grid { grid-template-columns: repeat(var(--days), minmax(0, 1fr)); }
+      #vista-general :is(#no-fue-un-dia, #y-aca) { --max-story: max(76rem, 150svh); }
+      #vista-general :is(#no-fue-un-dia, #y-aca) h2 { font-size: clamp(2rem, 7svh, 5.5rem); }
+      #vista-general :is(#no-fue-un-dia, #y-aca) > p:not(.kicker, .source) { font-size: clamp(1.1rem, 3.2svh, 2.4rem); }
+      #vista-general #no-fue-un-dia .uk-total strong { font-size: clamp(2rem, min(6.6svh, 3.9vw), 6rem); }
+      .uk-link { font-size: clamp(.9rem, 2.2svh, 1.7rem); }
+      .uk-row { font-size: clamp(1rem, 3svh, 2.25rem); }
+      .uk-row .track { height: clamp(.75rem, 2.2svh, 2rem); }
+      .notice-key { gap: var(--space-2) var(--space-6); font-size: clamp(1rem, 2.5svh, 1.9rem); }
+      .notice-key .notice-chip { width: 2.1rem; height: 2.1rem; }
+      .notice-cell { min-height: clamp(1.65rem, 6.2svh, 5rem); font-size: clamp(1rem, 2.6svh, 2rem); }
+      .notice-date { font-size: clamp(.9rem, 2.2svh, 1.7rem); }
+      .notice-detail { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; gap: var(--space-2) var(--space-6); font-size: clamp(1.1rem, 3svh, 2.25rem); }
+    }
+
+    /* Aparece con un Enter más. Oculta igual ocupa su lugar, para que nada se mueva. */
+    #move-day:not(.shown) { visibility: hidden; }
+
+    /* En el gráfico, las referencias no se tocan: van como leyenda y sin la lectura repetida. */
+    #overview-trend .chart-value { display: none; }
+    #vista-general #escala .legend { gap: var(--space-2) var(--space-6); }
+    #vista-general #escala .legend-toggle { min-height: 0; padding: 0; border: 0; background: none; cursor: default; }
+
+    @media (min-width: 761px) {
+      #vista-general #escala { --max-story: max(76rem, 150svh); }
+      #vista-general #escala h2 { font-size: clamp(1.75rem, 5.2svh, 4rem); }
+      #vista-general #escala > .small, #escala .legend-toggle { font-size: clamp(1rem, 2.5svh, 1.8rem); }
+      #vista-general #escala .trend-plot { height: clamp(260px, 46svh, 640px); }
+      #overview-trend canvas { --font-1: 1rem; }
+      #escala article .panel-header p { font-size: clamp(1.1rem, 2.8svh, 2rem); text-align: left; }
+      #escala .impact-value strong { font-size: clamp(3rem, min(15svh, 7.5vw), 11rem); }
+      #escala .impact-value span { font-size: clamp(1.1rem, 3svh, 2.2rem); }
+
+      /* El cierre, con la misma escala; los números de la lista crecen con la letra. */
+      #vista-general #nombre { --max-story: max(76rem, 150svh); gap: clamp(.75rem, 2.4svh, 1.75rem); }
+      #vista-general #nombre h2 { font-size: clamp(2rem, 7svh, 5.5rem); }
+      #vista-general #nombre > p:not(.kicker, .story-takeaway),
+      #vista-general #nombre .ending-list { font-size: clamp(1.1rem, 3.2svh, 2.4rem); text-align: left; }
+      #vista-general #nombre .ending-list li { min-height: 1.9em; padding-inline-start: 2.6em; }
+      #vista-general #nombre .ending-list li::before { width: 1.8em; height: 1.8em; }
+      #vista-general #nombre .story-takeaway { font-size: clamp(2rem, 6.5svh, 5rem); }
     }
 
     @media (max-width: 760px) {
       .presentation-frame { padding-block-start: 2.25rem; }
-      .notice-detail { min-height: 12rem; }
+      .notice-detail { min-height: 6rem; }
     }
 
     @media (min-width: 820px) {
@@ -1236,7 +1282,7 @@
   <main id="contenido" tabindex="-1">
     <div class="view story-flow" id="vista-general">
       <h1 class="sr-only">Data4Quality</h1>
-      <p class="sr-only">Usá Enter para avanzar por la presentación.</p>
+      <p class="sr-only">Usá Enter o las flechas derecha y abajo para avanzar, y las flechas izquierda y arriba para retroceder.</p>
 
       <div class="hero">
         <div class="phone-stage">
@@ -1302,7 +1348,7 @@
                 <p class="error-title">No se pudo realizar el pago</p>
                 <p class="app-note" id="failed-attempt"></p>
                 <div class="error-balance"><span class="app-label">Saldo disponible</span><strong>£ 291.400</strong></div>
-                <button class="app-primary push" type="button">Reintentar</button>
+                <button class="app-primary push" id="retry-payment" type="button">Reintentar</button>
                 <button class="app-secondary" type="button">Volver al inicio</button>
               </div>
 
@@ -1311,19 +1357,16 @@
           </div>
           <p class="sr-only" id="payment-announcer" role="status" aria-atomic="true">Celular apagado.</p>
         </div>
-
-        <button class="button gate-button" id="open-story" type="button">Seguir la historia<small>¿Fue un mal día? ↓</small></button>
       </div>
 
       <section class="story-block" id="no-fue-un-dia" tabindex="-1" aria-labelledby="uk-title">
         <p class="kicker">Reino Unido · enero de 2023 a febrero de 2025</p>
         <h2 id="uk-title" tabindex="-1">No fue un mal día.</h2>
-        <p>El Treasury Committee, la comisión del Parlamento británico que controla las finanzas, pidió a nueve bancos y
-          entidades que informaran sus fallas informáticas. Esto es lo que sumaron, como mínimo.</p>
+        <p>Fallas informáticas que nueve bancos y entidades informaron al Parlamento británico.</p>
         <p class="uk-total" id="uk-total"></p>
-        <p class="small" id="uk-caveat"></p>
+        <p class="small" id="uk-caveat" hidden></p>
         <div class="panel">
-          <div class="controls uk-controls">
+          <div class="controls uk-controls" hidden>
             <span id="uk-sort-label">Ordenar los bancos por</span>
             <div class="segment" id="uk-sort" role="group" aria-labelledby="uk-sort-label">
               <button type="button" data-sort="incidents" aria-pressed="true">Cantidad de incidentes</button>
@@ -1332,21 +1375,14 @@
           </div>
           <p class="small uk-coverage" id="uk-coverage" hidden></p>
           <ol class="bars uk-bars" id="uk-bars"></ol>
-          <p class="chart-value" id="uk-reading" role="status" aria-atomic="true"></p>
+          <p class="chart-value" id="uk-reading" role="status" aria-atomic="true" hidden></p>
         </div>
-        <details>
+        <details hidden>
           <summary>Cada banco mide distinto</summary>
           <p>Cada entidad define «incidente» a su manera, así que el orden no es una comparación pareja.</p>
           <ul class="uk-method" id="uk-method"></ul>
         </details>
-        <p class="source">Datos del Treasury Committee publicados por <a href="https://www.cityam.com/?p=2312873"
-            target="_blank" rel="noopener">City AM</a>, <a
-            href="https://cyprus-mail.com/2025/03/10/britains-top-banks-clocked-up-33-days-worth-of-it-glitches-in-two-years"
-            target="_blank" rel="noopener">Reuters en Cyprus Mail</a>, <a
-            href="https://www.finextra.com/newsarticle/45612/uk-banks-hit-a-month-of-outages-in-the-last-two-years-barclays-to-pay-out-millions-for-it-downtime"
-            target="_blank" rel="noopener">Finextra</a> y <a
-            href="https://www.computerweekly.com/news/366620352/Big-bank-systems-down-for-over-800-hours-in-last-two-years-due-to-IT-outages"
-            target="_blank" rel="noopener">Computer Weekly</a>, a partir de las cartas de los bancos.</p>
+        <p class="source">Fuente: cartas de los bancos al Treasury Committee (City AM, Reuters, Finextra y Computer Weekly).</p>
       </section>
 
       <section class="story-block" id="y-aca" tabindex="-1" aria-labelledby="y-aca-title">
@@ -1354,22 +1390,20 @@
         <h2 id="y-aca-title" tabindex="-1">¿Y acá?</h2>
         <p id="aviso-intro"></p>
         <div class="panel notice-panel">
-          <div class="segment" id="aviso-scope" role="group" aria-label="Alcance de los avisos"></div>
+          <div class="segment" id="aviso-scope" role="group" aria-label="Alcance de los avisos" hidden></div>
           <ul class="notice-key" id="aviso-key" aria-label="Qué significa cada letra"></ul>
           <div class="notice-scroll" tabindex="0" role="group" aria-label="Avisos por día. Cada casilla es un aviso.">
             <div class="notice-grid" id="aviso-grid"></div>
           </div>
-          <p class="small">Cada columna es un día de noviembre. Cada casilla, un aviso.</p>
           <div class="notice-detail" id="aviso-detail" role="status" aria-atomic="true"></div>
         </div>
-        <ul class="notice-limits small" id="aviso-limits"></ul>
-        <details>
+        <ul class="notice-limits small" id="aviso-limits" hidden></ul>
+        <details hidden>
           <summary>Ver todos los avisos</summary>
           <p class="small">Horarios de Argentina. Las duraciones están redondeadas al minuto.</p>
           <ol class="notice-list" id="aviso-list"></ol>
         </details>
-        <p class="source"><a href="https://status.mercadopago.com/history" target="_blank" rel="noopener">Historial
-            público de Mercado Pago</a></p>
+        <p class="source">Fuente: historial público de Mercado Pago.</p>
       </section>
 
       <section class="story-block" id="escala" tabindex="-1" aria-labelledby="story-context">
@@ -1378,30 +1412,24 @@
           que pagábamos en 2019.</h2>
         <p class="small">Operaciones mensuales por adulto</p>
         <div class="panel"><div class="chart" id="overview-trend"></div></div>
-        <p class="source">Argentina · Primer semestre de cada año · <a
-            href="https://www.bcra.gob.ar/publicaciones/informe-de-inclusion-financiera-primer-semestre-2026/"
-            target="_blank" rel="noopener">BCRA, Inclusión Financiera</a>.</p>
+        <p class="source">Argentina · Primer semestre de cada año · Fuente: BCRA.</p>
         <article class="panel">
           <header class="panel-header">
-            <h3 id="qr-title"></h3>
-            <p>Septiembre de 2026 · QR interoperable en Argentina</p>
+            <h3 id="qr-title" hidden></h3>
+            <p>Pagos con QR en Argentina · septiembre de 2026</p>
           </header>
           <div class="impact-value" aria-live="polite">
             <strong id="qr-value"></strong>
             <span id="qr-unit">pagos por minuto en promedio</span>
           </div>
-          <div class="segment" id="qr-period" aria-label="Unidad de tiempo">
+          <div class="segment" id="qr-period" aria-label="Unidad de tiempo" hidden>
             <button type="button" data-period="month" aria-pressed="false">Mes</button>
             <button type="button" data-period="day" aria-pressed="false">Día</button>
             <button type="button" data-period="hour" aria-pressed="false">Hora</button>
             <button type="button" data-period="minute" aria-pressed="true">Minuto</button>
             <button type="button" data-period="second" aria-pressed="false">Segundo</button>
           </div>
-          <p class="source" style="margin-top: .75rem">Base: 122,8 millones de pagos en septiembre, divididos por 30
-            días, 24 horas, 60 minutos y 60 segundos según la unidad. Es un promedio uniforme: no mide demanda por
-            horario ni pagos afectados por fallas. <a
-              href="https://www.bcra.gob.ar/publicaciones/informe-de-pagos-minoristas-septiembre-de-2026/"
-              target="_blank" rel="noopener">BCRA, Pagos Minoristas</a></p>
+          <p class="source">Fuente: BCRA.</p>
         </article>
       </section>
 
@@ -1449,7 +1477,7 @@
         <div class="nines-step on-dark" data-availability="99.9" data-from="99.99">
           <p class="nines-lead">Con <b>99,9%</b>, son</p>
           <p class="nines-big" data-time></p>
-          <p class="nines-note">por año. Más que una jornada de trabajo.</p>
+          <p class="nines-note">por año. Más que una jornada laboral.</p>
           <div class="nines-day" aria-hidden="true">
             <div class="nines-bar"><span></span></div>
             <p class="nines-scale"><span>0 h</span><span>12 h</span><span>24 h</span></p>
@@ -1469,7 +1497,7 @@
 
         <div class="nines-step on-dark" data-availability="99" data-scatter>
           <p class="nines-lead">Y no te dice cuándo.</p>
-          <p class="nines-note">¿Y si es el día que te mudás?</p>
+          <p class="nines-note" id="move-day">¿Y si es el día que te mudás?</p>
           <div class="nines-year" aria-hidden="true">
             <div class="nines-grid"></div>
             <p class="nines-caption">Un año: cada cuadrado es un día</p>
@@ -1492,11 +1520,7 @@
         <p class="story-takeaway">Un saldo es una promesa.</p>
         <p>Esa promesa solo se cumple si responden los sistemas que la respaldan. Por eso es razonable exigirles avisos
           claros ante una falla, una explicación pública de lo ocurrido y un plan alternativo.</p>
-        <p class="source">Explicación simplificada a partir de <a href="https://www.iso.org/standard/78176.html"
-            target="_blank" rel="noopener">ISO/IEC 25010:2023</a> (calidad del producto) e <a
-            href="https://www.iso.org/standard/78177.html" target="_blank" rel="noopener">ISO/IEC 25019:2023</a>
-          (calidad en uso).</p>
-        <details>
+        <details hidden>
           <summary>Datos, método y descarga</summary>
           <p id="method-summary"></p>
           <button class="button" type="button" id="download-evidence">Descargar los datos y el método (JSON)</button>
@@ -2686,17 +2710,30 @@
         paymentStatus.textContent = announcement;
       }
 
+      const showOff = () => showPhone("off", "", "Celular apagado.");
+      const showHome = () => showPhone("home", "12:58", "Pantalla de inicio del banco simulado.");
+      const showConfirm = () => showPhone("confirm", "12:59", "Confirmación de la transferencia de 285.000 libras.");
+      // Se guardan para poder cortar el envío si se retrocede antes de que falle.
+      let paymentTimers = [];
+
       function sendPayment() {
         const secondsToFail = 5;
+        const later = (task, delay) => paymentTimers.push(setTimeout(task, delay));
         pendingMessage.textContent = "Conectando con el banco";
         pendingTime.textContent = "0 s";
         showPhone("pending", "13:00", "Enviando la transferencia.");
-        setTimeout(() => { pendingMessage.textContent = "Esperando confirmación"; }, 1400);
-        setTimeout(() => { pendingMessage.textContent = "Está tardando más de lo normal"; }, 2900);
+        later(() => { pendingMessage.textContent = "Esperando confirmación"; }, 1400);
+        later(() => { pendingMessage.textContent = "Está tardando más de lo normal"; }, 2900);
         for (let second = 1; second < secondsToFail; second++) {
-          setTimeout(() => { pendingTime.textContent = `${second} s`; }, second * 1000);
+          later(() => { pendingTime.textContent = `${second} s`; }, second * 1000);
         }
-        setTimeout(showPaymentError, secondsToFail * 1000);
+        later(showPaymentError, secondsToFail * 1000);
+      }
+
+      function cancelPayment() {
+        paymentTimers.forEach(clearTimeout);
+        paymentTimers = [];
+        showConfirm();
       }
 
       function showPaymentError() {
@@ -2705,15 +2742,18 @@
         showPhone("failed", "13:00", `No se pudo realizar el pago. ${message}`);
       }
 
-      function selectPoint() {
+      // El resumen del gráfico, para volver a mostrarlo al retroceder.
+      const noticeSummary = [...noticeDetail.childNodes];
+
+      // Muestra uno de los avisos de Point del día 23: 0 es la casilla de abajo y 1, la de arriba.
+      function selectPoint(index) {
         const day = [...byId("aviso-grid").children].find(column => column.lastElementChild.textContent === "23");
         // El aviso de la mañana es el primero en el DOM y aparece abajo en la pila.
-        const point = day && [...day.querySelectorAll(".notice-cell")].find(cell => cell.textContent === "P");
+        const point = day && [...day.querySelectorAll(".notice-cell")].filter(cell => cell.textContent === "P")[index];
         if (!point) return;
+        const calendar = point.closest(".notice-scroll");
 
         point.click();
-        noticeDetail.querySelector("a").tabIndex = -1;
-        const calendar = point.closest(".notice-scroll");
         calendar.scrollTo({
           left: point.offsetLeft - (calendar.clientWidth - point.offsetWidth) / 2,
           behavior: reducedMotion.matches ? "instant" : "smooth"
@@ -2724,16 +2764,35 @@
         }
       }
 
+      function clearPoint() {
+        for (const cell of notices.querySelectorAll(".notice-cell")) press(cell, false);
+        noticeDetail.replaceChildren(...noticeSummary);
+        notices.querySelector(".notice-scroll").scrollTo({ left: 0, behavior: "instant" });
+      }
+
+      const moveDay = byId("move-day");
+
+      function showMoveDay() {
+        moveDay.classList.add("shown");
+        if (!reducedMotion.matches) {
+          moveDay.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
+            { duration: 350, easing: "ease-out" });
+        }
+      }
+
+      // Cada escena: qué parte se ve, qué cambia al llegar y cómo se deshace al retroceder.
       const scenes = [
         [cover],
-        [cover, () => showPhone("home", "12:58", "Pantalla de inicio del banco simulado.")],
-        [cover, () => showPhone("confirm", "12:59", "Confirmación de la transferencia de 285.000 libras.")],
-        [cover, sendPayment],
+        [cover, showHome, showOff],
+        [cover, showConfirm, showHome],
+        [cover, sendPayment, cancelPayment],
         [byId("no-fue-un-dia")],
         [notices],
-        [notices, selectPoint],
+        [notices, () => selectPoint(1), clearPoint],
+        [notices, () => selectPoint(0), () => selectPoint(1)],
         [byId("escala")],
         ...[...byId("disponibilidad").querySelectorAll(".nines-step")].map(part => [part]),
+        [moveDay.closest(".nines-step"), showMoveDay, () => moveDay.classList.remove("shown")],
         [byId("nombre")]
       ];
 
@@ -2750,7 +2809,7 @@
       for (const control of storyView.querySelectorAll("a, button, select, summary, [tabindex]")) {
         control.tabIndex = -1;
       }
-      noticeDetail.lastElementChild.textContent = `${countLabel(incidents.length, "aviso", "avisos")} en esta selección.`;
+      byId("aviso-intro").textContent = `${incidents.length} avisos de fallas publicados por Mercado Pago, ${scopedRecords("ar").length} de Argentina.`;
 
       let scene = 0;
       let scrollFrame = 0;
@@ -2814,6 +2873,19 @@
         if (part !== previous) showFrame(part, true);
       }
 
+      function retreat() {
+        if (scene === 0) return;
+        const [previous, , undo] = scenes[scene];
+        const [part] = scenes[--scene];
+        advanceAfterScroll = false;
+        undo?.();
+        if (part === previous) return;
+        // Retroceder no espera: corta el desplazamiento en curso y vuelve desde donde está.
+        cancelAnimationFrame(scrollFrame);
+        scrollFrame = 0;
+        showFrame(part, true);
+      }
+
       function syncPresentation() {
         cancelAnimationFrame(scrollFrame);
         scrollFrame = 0;
@@ -2823,14 +2895,16 @@
         showFrame(scenes[scene][0]);
       }
 
+      const keys = { Enter: advance, ArrowRight: advance, ArrowDown: advance, ArrowLeft: retreat, ArrowUp: retreat };
       document.addEventListener("keydown", event => {
-        if (event.key !== "Enter" || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
-        if (!worldView.hidden || developersDialog.open || event.target.closest?.(".bottom-bar")) return;
+        if (!Object.hasOwn(keys, event.key) || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+        // En el menú inferior, Enter activa el botón enfocado; las flechas siguen moviendo la presentación.
+        if (!worldView.hidden || developersDialog.open || (event.key === "Enter" && event.target.closest?.(".bottom-bar"))) return;
         event.preventDefault();
-        if (!event.repeat) advance();
+        if (!event.repeat) keys[event.key]();
       });
-      byId("open-story").addEventListener("click", () => {
-        if (scenes[scene][0] === cover && phone.dataset.state === "failed") advance();
+      byId("retry-payment").addEventListener("click", () => {
+        if (scenes[scene][0] === cover && phone.dataset.state === "failed") sendPayment();
       });
       developersDialog.addEventListener("close", () => {
         if (worldView.hidden) focusScene();
