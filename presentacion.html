@@ -2730,10 +2730,26 @@
         later(showPaymentError, secondsToFail * 1000);
       }
 
-      function cancelPayment() {
+      function stopPayment() {
         paymentTimers.forEach(clearTimeout);
         paymentTimers = [];
+      }
+
+      function cancelPayment() {
+        stopPayment();
         showConfirm();
+      }
+
+      // Si se retrocede mientras reintenta, vuelve al primer error. Si el reintento ya falló, los dos
+      // errores se ven igual: se saltea uno y va a la confirmación, para que la flecha no parezca trabada.
+      function cancelRetry() {
+        if (phone.dataset.state === "pending") {
+          stopPayment();
+          showPaymentError();
+          return;
+        }
+        scene--;
+        cancelPayment();
       }
 
       function showPaymentError() {
@@ -2786,6 +2802,7 @@
         [cover, showHome, showOff],
         [cover, showConfirm, showHome],
         [cover, sendPayment, cancelPayment],
+        [cover, sendPayment, cancelRetry],
         [byId("no-fue-un-dia")],
         [notices],
         [notices, () => selectPoint(1), clearPoint],
