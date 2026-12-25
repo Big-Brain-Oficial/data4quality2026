@@ -11,6 +11,11 @@
 </p>
 
 <p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/ESPA%C3%91OL-9D1756?style=for-the-badge" alt="Español"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/ENGLISH-39172D?style=for-the-badge" alt="English"></a>
+</p>
+
+<p align="center">
   <a href="#la-historia">La historia</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#qué-significa-99">Qué significa 99%</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#fuentes-de-datos">Datos</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#uso-local">Uso local</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#equipo">Equipo</a>
 </p>
 
